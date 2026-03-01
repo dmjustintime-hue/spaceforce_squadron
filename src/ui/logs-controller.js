@@ -1,11 +1,12 @@
-import { toggleModal } from './ui-utils.js';
+import { BaseModalController } from './base-modal-controller.js';
 
 /**
  * Pilot Logs Controller
  * Integrates with Websim Comments API for persistent community reports.
  */
-export class LogsController {
+export class LogsController extends BaseModalController {
     constructor() {
+        super('logs-modal');
         this.project = null;
     }
 
@@ -28,13 +29,8 @@ export class LogsController {
         });
     }
 
-    async open() {
-        toggleModal('logs-modal', true);
+    async load() {
         await this.loadLogs();
-    }
-
-    close() {
-        toggleModal('logs-modal', false);
     }
 
     async postNewLog() {

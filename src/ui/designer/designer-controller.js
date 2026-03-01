@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { store, actions } from '../../store.js';
 import { db } from '../../database.js';
-import { toggleModal, createFlipCard } from '../ui-utils.js';
+import { createFlipCard } from '../ui-utils.js';
+import { BaseModalController } from '../base-modal-controller.js';
 import { createOptimizedImage } from '../../image-utils.js';
 import { TECH_CATEGORIES } from '../../data/items.js';
 import { matchesMarketFilter } from '../../data/market-filters.js';
@@ -14,8 +15,9 @@ import { parseEffectPercent } from '../../utils/effect-utils.js';
  * DesignerController - High-end starship configuration module.
  * Manages 3D previews, multi-page flipping navigation, and modular equipment.
  */
-export class DesignerController {
+export class DesignerController extends BaseModalController {
     constructor() {
+        super('loadout-modal');
         this.scene = null;
         this.camera = null;
         this.renderer = null;
@@ -28,8 +30,7 @@ export class DesignerController {
         this.currentCategoryFilter = 'all';
     }
 
-    async open() {
-        toggleModal('loadout-modal', true);
+    async load() {
         this.tempEquipped = { ...store.getState().equipped };
         this.initPreview();
         this.setupNavigation();
@@ -45,8 +46,9 @@ export class DesignerController {
     }
 
     close() {
-        const modal = document.getElementById('loadout-modal');
-        if (modal) modal.style.display = 'none';
+        // Call parent close to handle modal toggle
+        super.close();
+        // Custom cleanup for designer-specific resources
         if (this.renderer) {
             this.renderer.dispose();
             const container = document.getElementById('ship-preview-container');

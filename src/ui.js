@@ -13,6 +13,7 @@ import { getRankForStats } from './ranks.js';
 
 // UI utilities (shared modal API & tabs)
 import { setupTabs, toggleModal } from './ui/ui-utils.js';
+import { bindClickHandlers } from './ui/element-binder.js';
 
 export class UIManager {
     constructor(game) {
@@ -47,67 +48,35 @@ export class UIManager {
         // Initialize market module
         this.market.init();
         
-        // Hangar Listeners
-        const marketBtn = document.getElementById('open-market-btn');
-        if (marketBtn) marketBtn.addEventListener('click', () => this.market.open());
+        // Consolidate modal and market button listeners using ElementBinder
+        bindClickHandlers({
+            'open-market-btn': () => this.market.open(),
+            'open-codex-btn': () => this.codexController.open(),
+            'close-codex-btn': () => this.codexController.close(),
+            'open-leaderboard-btn': () => this.leaderboardController.open(),
+            'close-leaderboard-btn': () => this.leaderboardController.close(),
+            'open-profile-btn': () => this.profileController.open(),
+            'close-profile-btn': () => this.profileController.close(),
+            'open-factions-btn': () => this.factionsController.open(),
+            'close-factions-btn': () => this.factionsController.close(),
+            'open-loadout-btn': () => this.loadoutController.open(),
+            'close-loadout-btn': () => this.loadoutController.close(),
+            'open-deployment-btn': () => toggleModal('deployment-modal', true),
+            'close-deployment-btn': () => toggleModal('deployment-modal', false),
+            'restart-btn': () => this.handleRestart()
+        }, this);
 
-        const openCodex = document.getElementById('open-codex-btn');
-        const closeCodex = document.getElementById('close-codex-btn');
-        if (openCodex) openCodex.addEventListener('click', () => this.codexController.open());
-        if (closeCodex) closeCodex.addEventListener('click', () => this.codexController.close());
         this.codexController.init();
-
-        const openLeaderboard = document.getElementById('open-leaderboard-btn');
-        const closeLeaderboard = document.getElementById('close-leaderboard-btn');
-        if (openLeaderboard) openLeaderboard.addEventListener('click', () => this.leaderboardController.open());
-        if (closeLeaderboard) closeLeaderboard.addEventListener('click', () => this.leaderboardController.close());
-
-        const openProfile = document.getElementById('open-profile-btn');
-        const closeProfile = document.getElementById('close-profile-btn');
-        if (openProfile) openProfile.addEventListener('click', () => this.profileController.open());
-        if (closeProfile) closeProfile.addEventListener('click', () => this.profileController.close());
-
-        const openFactions = document.getElementById('open-factions-btn');
-        const closeFactions = document.getElementById('close-factions-btn');
-        if (openFactions) openFactions.addEventListener('click', () => this.factionsController.open());
-        if (closeFactions) closeFactions.addEventListener('click', () => this.factionsController.close());
-
-        const openLoadout = document.getElementById('open-loadout-btn');
-        const closeLoadout = document.getElementById('close-loadout-btn');
-        if (openLoadout) openLoadout.addEventListener('click', () => this.loadoutController.open());
-        if (closeLoadout) closeLoadout.addEventListener('click', () => this.loadoutController.close());
-
-        const openDeploy = document.getElementById('open-deployment-btn');
-        const closeDeploy = document.getElementById('close-deployment-btn');
-        if (openDeploy) openDeploy.addEventListener('click', () => toggleModal('deployment-modal', true));
-        if (closeDeploy) closeDeploy.addEventListener('click', () => toggleModal('deployment-modal', false));
-
-        const chatToggle = document.getElementById('chat-toggle-btn');
-        if (chatToggle) {
-            chatToggle.addEventListener('click', () => {
-                const chat = document.getElementById('chat-container');
-                if (chat) {
-                    const isHidden = chat.style.display === 'none';
-                    chat.style.display = isHidden ? 'flex' : 'none';
-                }
-            });
-        }
-        const restartBtn = document.getElementById('restart-btn');
-        if (restartBtn) {
-            restartBtn.addEventListener('click', () => {
-                const gameOverEl = document.getElementById('game-over');
-                if (gameOverEl) {
-                    gameOverEl.style.display = 'none';
-                    gameOverEl.classList.remove('visible');
-                }
-                this.game.showHangar();
-            });
-        }
 
         // Load pilot data
         this.loadPilotProfile();
 
-        // Chat Focus Handling
+        // Chat toggle and focus handling
+        const chatToggleBtn = document.getElementById('chat-toggle-btn');
+        if (chatToggleBtn) {
+            chatToggleBtn.addEventListener('click', () => this.handleChatToggle());
+        }
+
         const chatInput = document.getElementById('chat-input');
         if (chatInput) {
             chatInput.addEventListener('focus', () => { 
@@ -394,5 +363,22 @@ export class UIManager {
         
         const creditsEl = document.getElementById('earned-credits');
         if (creditsEl) creditsEl.innerText = `+${Math.floor(finalScore / 10)}`;
+    }
+
+    handleRestart() {
+        const gameOverEl = document.getElementById('game-over');
+        if (gameOverEl) {
+            gameOverEl.style.display = 'none';
+            gameOverEl.classList.remove('visible');
+        }
+        this.game.showHangar();
+    }
+
+    handleChatToggle() {
+        const chat = document.getElementById('chat-container');
+        if (chat) {
+            const isHidden = chat.style.display === 'none';
+            chat.style.display = isHidden ? 'flex' : 'none';
+        }
     }
 }

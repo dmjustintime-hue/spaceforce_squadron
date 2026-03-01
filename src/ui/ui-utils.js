@@ -7,18 +7,79 @@
  * Standardizes tab switching logic across the application
  * @param {string} tabClass - Class name of tab buttons
  * @param {string} activeClass - Class to apply to active tab
- * @param {Function} callback - Called when a tab is selected
+ * @param {Function} callback - Called when a tab is selected or config object
+ * @param {Object} config - Advanced configuration (optional)
+ * 
+ * Usage:
+ *   setupTabs('my-tab', 'active', (tabId) => { ... });
+ *   setupTabs('my-tab', 'active', { contentSelector: '.content-', autoHide: true });
  */
-export function setupTabs(tabClass, activeClass = 'active', callback) {
+export function setupTabs(tabClass, activeClass = 'active', callbackOrConfig, config) {
     const tabs = document.querySelectorAll(`.${tabClass}`);
+    if (tabs.length === 0) return;
+    
+    // Handle different argument patterns
+    let callback = null;
+    let options = {
+        autoHide: false,
+        contentSelector: null,
+        dataAttr: ['data-tab', 'data-filter', 'data-sector', 'data-mode'],
+        onError: null
+    };
+    
+    if (typeof callbackOrConfig === 'function') {
+        callback = callbackOrConfig;
+    } else if (typeof callbackOrConfig === 'object') {
+        Object.assign(options, callbackOrConfig);
+    }
+    
+    if (typeof config === 'object') {
+        Object.assign(options, config);
+    }
+    
     tabs.forEach(tab => {
         tab.addEventListener('click', (e) => {
-            const target = e.currentTarget;
-            tabs.forEach(t => t.classList.remove(activeClass));
-            target.classList.add(activeClass);
-            if (callback) callback(target.getAttribute('data-tab') || target.getAttribute('data-filter') || target.getAttribute('data-sector') || target.getAttribute('data-mode'));
+            try {
+                const target = e.currentTarget;
+                
+                // Update tab styles
+                tabs.forEach(t => t.classList.remove(activeClass));
+                target.classList.add(activeClass);
+                
+                // Extract tab identifier
+                let tabId = null;
+                for (const attr of options.dataAttr) {
+                    tabId = target.getAttribute(attr);
+                    if (tabId) break;
+                }
+                
+                // Auto-hide/show content if configured
+                if (options.autoHide && options.contentSelector && tabId) {
+                    const contents = document.querySelectorAll(`${options.contentSelector}`);
+                    contents.forEach(content => {
+                        content.style.display = 
+                            content.id === `${options.contentSelector.replace(/^\./, '')}${tabId}` || 
+                            content.getAttribute('data-content') === tabId 
+                            ? 'block' : 'none';
+                    });
+                }
+                
+                // Call callback if provided
+                if (callback && tabId) {
+                    callback(tabId);
+                }
+            } catch (e) {
+                console.error('setupTabs error:', e);
+                if (options.onError) options.onError(e);
+            }
         });
     });
+    
+    // Set initial active state if not already set
+    const activeTab = document.querySelector(`.${tabClass}.${activeClass}`);
+    if (!activeTab && tabs.length > 0) {
+        tabs[0].classList.add(activeClass);
+    }
 }
 
 /**
@@ -152,4 +213,196 @@ if (typeof window !== 'undefined') {
     window.setupTabs = setupTabs;
     window.createFlipCard = createFlipCard;
     window.renderPresenceEntry = renderPresenceEntry;
+}
+
+/**
+ * Error Handling & Display Utilities
+ * Standardizes error messages and loading states across the application
+ */
+
+/**
+ * Create a loading UI element
+ * @param {string} message - Loading message text
+ * @param {Object} options - Display options
+ * @returns {HTMLElement}
+ */
+export function createLoadingUI(message = 'Loading...', {
+    color = '#0ff',
+    fontSize = '14px',
+    padding = '40px',
+    textAlign = 'center'
+} = {}) {
+    const div = document.createElement('div');
+    div.style.cssText = `
+        color: ${color};
+        text-align: ${textAlign};
+        padding: ${padding};
+        font-size: ${fontSize};
+        font-family: 'Orbitron', monospace;
+        letter-spacing: 1px;
+    `;
+    div.innerText = message;
+    return div;
+}
+
+/**
+ * Create an error UI element
+ * @param {string} message - Error message text
+ * @param {Object} options - Display options
+ * @returns {HTMLElement}
+ */
+export function createErrorUI(message = 'An error occurred', {
+    color = '#ff0055',
+    fontSize = '14px',
+    padding = '40px',
+    showIcon = true
+} = {}) {
+    const div = document.createElement('div');
+    div.style.cssText = `
+        color: ${color};
+        text-align: center;
+        padding: ${padding};
+        font-size: ${fontSize};
+        font-family: 'Orbitron', monospace;
+        letter-spacing: 1px;
+    `;
+    
+    if (showIcon) {
+        const icon = document.createElement('div');
+        icon.style.cssText = `
+            font-size: 32px;
+            margin-bottom: 16px;
+            text-shadow: 0 0 10px ${color};
+        `;
+        icon.innerText = '⚠';
+        div.appendChild(icon);
+    }
+    
+    const msg = document.createElement('div');
+    msg.innerText = message;
+    div.appendChild(msg);
+    
+    return div;
+}
+
+/**
+ * Display loading state in container
+ * @param {HTMLElement|string} container - Element or element ID
+ * @param {string} message - Loading message
+ */
+export function showLoading(container, message = 'Loading...') {
+    const el = typeof container === 'string' ? 
+        document.getElementById(container) : 
+        container;
+    
+    if (!el) return;
+    
+    el.innerHTML = '';
+    el.appendChild(createLoadingUI(message));
+}
+
+/**
+ * Display error state in container
+ * @param {HTMLElement|string} container - Element or element ID
+ * @param {string} message - Error message
+ */
+export function showError(container, message = 'Failed to load data') {
+    const el = typeof container === 'string' ? 
+        document.getElementById(container) : 
+        container;
+    
+    if (!el) return;
+    
+    el.innerHTML = '';
+    el.appendChild(createErrorUI(message));
+}
+
+/**
+ * Safely execute async operation with loading/error states
+ * @param {HTMLElement|string} container - Container element or ID
+ * @param {Function} fn - Async function to execute
+ * @param {Object} options - Configuration
+ * @returns {Promise<any>}
+ */
+export async function safeLoadInContainer(container, fn, {
+    loadingMessage = 'Loading...',
+    errorMessage = 'Failed to load data',
+    onSuccess = null,
+    onError = null,
+    timeout = 0
+} = {}) {
+    const el = typeof container === 'string' ? 
+        document.getElementById(container) : 
+        container;
+    
+    if (!el) {
+        console.error('Container not found');
+        return null;
+    }
+    
+    try {
+        showLoading(el, loadingMessage);
+        
+        // Add timeout if specified
+        let result;
+        if (timeout > 0) {
+            result = await Promise.race([
+                fn(),
+                new Promise((_, reject) => 
+                    setTimeout(() => reject(new Error('Operation timed out')), timeout)
+                )
+            ]);
+        } else {
+            result = await fn();
+        }
+        
+        if (onSuccess) onSuccess(result);
+        return result;
+        
+    } catch (e) {
+        console.error('safeLoadInContainer error:', e);
+        const msg = e.message || errorMessage;
+        showError(el, msg);
+        if (onError) onError(e);
+        return null;
+    }
+}
+
+/**
+ * Log error with timestamp and optional reporting
+ * @param {string} context - Context label
+ * @param {Error|string} error - Error object or message
+ * @param {Object} options - Logging options
+ */
+export function logError(context, error, {
+    logLevel = 'error',
+    sendToServer = false,
+    serverEndpoint = '/api/logs'
+} = {}) {
+    const timestamp = new Date().toISOString();
+    const message = error instanceof Error ? error.message : String(error);
+    const stack = error instanceof Error ? error.stack : null;
+    
+    const logEntry = {
+        timestamp,
+        context,
+        message,
+        stack,
+        userAgent: navigator.userAgent,
+        url: window.location.href
+    };
+    
+    // Log to console
+    console[logLevel](`[${timestamp}] ${context}:`, error);
+    
+    // Send to server if enabled
+    if (sendToServer && window.fetch) {
+        fetch(serverEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(logEntry)
+        }).catch(e => console.warn('Failed to send error log:', e));
+    }
+    
+    return logEntry;
 }

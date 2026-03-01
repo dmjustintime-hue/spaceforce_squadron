@@ -12,7 +12,11 @@
     "serve": "npx serve dist --single"
   },
   "devDependencies": {
-    "vite": "^5.1.0",
-    "serve": "^14.2.0"
+    "serve": "^14.2.5",
+    "vite": "^7.3.1"
+  },
+  "dependencies": {
+    "nipplejs": "^0.10.2",
+    "three": "^0.183.2"
   }
 }

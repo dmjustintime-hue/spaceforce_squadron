@@ -1,13 +1,22 @@
 import { RANKS } from '../ranks.js';
 import { militarySystems } from '../data/items.js';
 import { createOptimizedImage } from '../image-utils.js';
-import { setupTabs, toggleModal, createFlipCard } from './ui-utils.js';
+import { setupTabs, createFlipCard } from './ui-utils.js';
+import { BaseModalController } from './base-modal-controller.js';
 
 /**
  * Codex UI helpers extracted from UIManager to keep src/ui.js smaller.
  */
-export class CodexController {
-    async init() {
+export class CodexController extends BaseModalController {
+    constructor() {
+        super('codex-modal');
+    }
+    async load() {
+        // Load codex data and render grids
+        await this.loadCodexSections();
+    }
+
+    async loadCodexSections() {
         // Load modular sections
         const sectionsToLoad = [
             { id: 'codex-ranks', path: 'src/ui/codex-ranks.html', after: () => this.renderRankGrid() },
@@ -47,14 +56,6 @@ export class CodexController {
                 this.renderSystemsGrid(filter);
             }
         });
-    }
-
-    open() {
-        toggleModal('codex-modal', true);
-    }
-
-    close() {
-        toggleModal('codex-modal', false);
     }
 
     renderSystemsGrid(filter = 'all') {

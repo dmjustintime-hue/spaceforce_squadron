@@ -1,22 +1,26 @@
 import { db } from '../database.js';
 import { FACTIONS, getPoliticalStandingEffect } from '../data/factions.js';
-import { toggleModal } from './ui-utils.js';
+import { BaseModalController } from './base-modal-controller.js';
 
-export class FactionsController {
+export class FactionsController extends BaseModalController {
+    constructor() {
+        super('factions-modal');
+    }
+
     async open() {
-        toggleModal('factions-modal', true);
+        // Custom open logic: set subfaction before loading
         const sub = await db.getSubFaction();
         if (sub) {
             import('../store.js').then(({ store, actions }) => {
                 store.dispatch({ type: actions.SET_SUBFACTION, payload: sub });
             });
         }
-        await this.loadFactions();
+        // Call parent open which handles modal toggle and load()
+        await super.open();
     }
 
-    close() {
-        const modal = document.getElementById('factions-modal');
-        if (modal) modal.style.display = 'none';
+    async load() {
+        await this.loadFactions();
     }
 
     async loadFactions() {
