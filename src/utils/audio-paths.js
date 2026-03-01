@@ -4,8 +4,8 @@
  * Accepts manifest values that may be relative paths, filenames, or already absolute.
  *
  * Examples:
- *  - "assets/music/bgm.mp3" -> ["assets/music/bgm.mp3","/assets/music/bgm.mp3","/assets/music/bgm.mp3" (encoded)]
- *  - "Polyverse_ The Warp Descent.mp3" -> ["/Polyverse_ The Warp Descent.mp3","/assets/music/Polyverse_ The Warp Descent.mp3","/Polyverse_%20The%20Warp%20Descent.mp3"]
+ *  - "assets/audio/music/bgm.mp3" -> ["assets/audio/music/bgm.mp3","/assets/audio/music/bgm.mp3","/assets/audio/music/bgm.mp3" (encoded)]
+ *  - "assets/audio/music/Polyverse_ The Warp Descent.mp3" -> ["assets/audio/music/Polyverse_ The Warp Descent.mp3", ...]
  */
 export function resolveAudioUrls(filePath) {
     if (!filePath) return [];
@@ -15,19 +15,19 @@ export function resolveAudioUrls(filePath) {
     // Raw as-provided
     candidates.add(filePath);
 
-    // If it's just a filename (no slash), try under /assets/music/
+    // If it's just a filename (no slash), try under /assets/audio/music/
     try {
         const hasSlash = filePath.includes('/');
         const basename = filePath.split('/').pop();
         if (!hasSlash && basename) {
-            candidates.add(`/assets/music/${basename}`);
-            candidates.add(`assets/music/${basename}`);
+            candidates.add(`/assets/audio/music/${basename}`);
+            candidates.add(`assets/audio/music/${basename}`);
         } else {
-            // If path includes directories, also try a leading slash and the basename under assets/music
+            // If path includes directories, also try a leading slash and the basename under assets/audio/music
             candidates.add(filePath.startsWith('/') ? filePath : `/${filePath}`);
             if (basename) {
-                candidates.add(`/assets/music/${basename}`);
-                candidates.add(`assets/music/${basename}`);
+                candidates.add(`/assets/audio/music/${basename}`);
+                candidates.add(`assets/audio/music/${basename}`);
             }
         }
     } catch (e) {

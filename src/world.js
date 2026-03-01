@@ -84,14 +84,14 @@ export class World {
 
         // Local panoramic background set (1–8)
         const panoImages = [
-            '/1.jpg',  // space_nebula_planet_moon
-            '/2.webp', // cosmic_galaxy_nebula_planets
-            '/3.jpg',
-            '/4.avif',
-            '/5.jpg',  // futuristic_submerged_cityscape
-            '/panoramic-view-of-the-milky-way-from-earth-at-nightgraphy-photo.webp', // 6: milky_way_panoramic_night_sky
-            '/7.jpg',  // earth_moon_milky_way
-            '/8.png'   // cosmic_scene_surreal
+            'assets/images/gallery/1.jpg',  // space_nebula_planet_moon
+            'assets/images/backgrounds/2.webp', // cosmic_galaxy_nebula_planets
+            'assets/images/gallery/3.jpg',
+            'assets/images/backgrounds/4.avif',
+            'assets/images/gallery/5.jpg',  // futuristic_submerged_cityscape
+            'assets/images/backgrounds/panoramic-view-of-the-milky-way-from-earth-at-nightgraphy-photo.webp', // 6: milky_way_panoramic_night_sky
+            'assets/images/gallery/7.jpg',  // earth_moon_milky_way
+            'assets/images/screenshots/8.png'   // cosmic_scene_surreal
         ];
 
         const pickRandomPano = () => {
@@ -113,7 +113,7 @@ export class World {
 
         // Apply random panoramic background per level load
         // Level 1 (Hangar/Landing) is locked to Image 1 as requested
-        const bgUrl = levelId === 1 ? '/1.jpg' : pickRandomPano();
+        const bgUrl = levelId === 1 ? 'assets/images/gallery/1.jpg' : pickRandomPano();
         
         if (bgUrl) {
             loader.load(bgUrl, (texture) => {

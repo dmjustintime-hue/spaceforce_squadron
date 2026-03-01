@@ -1,0 +1,18 @@
+{
+  "name": "spaceforce_squadron",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Spaceforce Squadron — browser game",
+  "scripts": {
+    "setup": "npm install",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 5173",
+    "serve": "npx serve dist --single"
+  },
+  "devDependencies": {
+    "vite": "^5.1.0",
+    "serve": "^14.2.0"
+  }
+}

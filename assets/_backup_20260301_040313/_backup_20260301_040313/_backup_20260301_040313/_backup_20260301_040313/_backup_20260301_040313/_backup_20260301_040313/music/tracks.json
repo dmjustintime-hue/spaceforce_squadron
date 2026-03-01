@@ -1,0 +1,28 @@
+{
+  "tracks": [
+    {
+      "id": "bgm",
+      "title": "Main Hangar Theme",
+      "file": "/assets/music/bgm.mp3",
+      "loop": true,
+      "volume": 0.4,
+      "description": "Driving synthwave bassline with a retro futuristic beat, looped."
+    },
+    {
+      "id": "warp_theme",
+      "title": "Warp Theme",
+      "file": "/assets/music/Polyverse_ The Warp Descent.mp3",
+      "loop": true,
+      "volume": 0.35,
+      "description": "Epic warp transit theme used for hyperspace transitions."
+    },
+    {
+      "id": "starpulse",
+      "title": "Stardust Pulse",
+      "file": "/assets/music/Stardust Pulse.mp3",
+      "loop": true,
+      "volume": 0.45,
+      "description": "A soft, pulsing ambient track used for missions and hangar ambience."
+    }
+  ]
+}

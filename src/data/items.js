@@ -1,11 +1,11 @@
 export const TECH_CATEGORIES = [
-    { id: 'orbital', name: 'Orbital Warfare', code: 'DELTA-9', icon: '🎯', effect: 'Kinetic bombardment and heavy strike platforms.', imagePath: 'asset_category_orbital.png', classification: 'SECRET', category: 'TECH WING' },
-    { id: 'electronic', name: 'Electronic Warfare', code: 'DELTA-3', icon: '📡', effect: 'Signal denial, jamming, and EM pulse technology.', imagePath: 'asset_category_electronic.png', classification: 'SECRET', category: 'TECH WING' },
-    { id: 'navigation', name: 'Navigation Warfare', code: 'DELTA-8', icon: '🦈', effect: 'Advanced propulsion and GPS spoofing systems.', imagePath: 'asset_category_navigation.png', classification: 'CONFIDENTIAL', category: 'TECH WING' },
-    { id: 'cyber', name: 'Cyber Warfare', code: 'DELTA-6', icon: '💻', effect: 'Digital infiltration and virus injection protocols.', imagePath: 'asset_category_cyber.png', classification: 'TOP SECRET', category: 'TECH WING' },
-    { id: 'sda', name: 'Domain Awareness', code: 'DELTA-2', icon: '👁️', effect: 'Stealth detection and long-range orbital recon.', imagePath: 'asset_category_sda.png', classification: 'SECRET', category: 'TECH WING' },
-    { id: 'missile', name: 'Missile Warning', code: 'DELTA-4', icon: '🛡️', effect: 'Early warning systems and point-defense shields.', imagePath: 'asset_category_missile.png', classification: 'CONFIDENTIAL', category: 'TECH WING' },
-    { id: 'comms', name: 'Satellite Comms', code: 'DELTA-8', icon: '🛰️', effect: 'Secure constellation mesh-link and signal relay.', imagePath: 'asset_category_comms.png', classification: 'UNCLASSIFIED', category: 'TECH WING' }
+    { id: 'orbital', name: 'Orbital Warfare', code: 'DELTA-9', icon: '🎯', effect: 'Kinetic bombardment and heavy strike platforms.', imagePath: 'assets/images/categories/asset_category_orbital.png', classification: 'SECRET', category: 'TECH WING' },
+    { id: 'electronic', name: 'Electronic Warfare', code: 'DELTA-3', icon: '📡', effect: 'Signal denial, jamming, and EM pulse technology.', imagePath: 'assets/images/categories/asset_category_electronic.png', classification: 'SECRET', category: 'TECH WING' },
+    { id: 'navigation', name: 'Navigation Warfare', code: 'DELTA-8', icon: '🦈', effect: 'Advanced propulsion and GPS spoofing systems.', imagePath: 'assets/images/categories/asset_category_navigation.png', classification: 'CONFIDENTIAL', category: 'TECH WING' },
+    { id: 'cyber', name: 'Cyber Warfare', code: 'DELTA-6', icon: '💻', effect: 'Digital infiltration and virus injection protocols.', imagePath: 'assets/images/categories/asset_category_cyber.png', classification: 'TOP SECRET', category: 'TECH WING' },
+    { id: 'sda', name: 'Domain Awareness', code: 'DELTA-2', icon: '👁️', effect: 'Stealth detection and long-range orbital recon.', imagePath: 'assets/images/categories/asset_category_sda.png', classification: 'SECRET', category: 'TECH WING' },
+    { id: 'missile', name: 'Missile Warning', code: 'DELTA-4', icon: '🛡️', effect: 'Early warning systems and point-defense shields.', imagePath: 'assets/images/categories/asset_category_missile.png', classification: 'CONFIDENTIAL', category: 'TECH WING' },
+    { id: 'comms', name: 'Satellite Comms', code: 'DELTA-8', icon: '🛰️', effect: 'Secure constellation mesh-link and signal relay.', imagePath: 'assets/images/categories/asset_category_comms.png', classification: 'UNCLASSIFIED', category: 'TECH WING' }
 ];
 
 export const militarySystems = [
@@ -20,7 +20,7 @@ export const militarySystems = [
         code: "999",
         icon: "☄️",
         effect: "+60% Fire Rate, +30% Damage",
-        imagePath: "/sys_omega_core.png",
+        imagePath: "assets/images/systems/sys_omega_core.png",
         specs: { manufacturer: "Void Dynamics", power: "12.0 MW", mass: "450 kg", reliability: "94.2% MTBF" },
         gamification: { bountyMultiplier: 1.6, marketMultiplier: 1.2, spawnModifier: 0.15 }
     },
@@ -34,7 +34,7 @@ export const militarySystems = [
         code: "909",
         icon: "🏗️",
         effect: "Balanced +30% Hull Integrity, Sleek Profile",
-        imagePath: "/asset_alien_vanguard.png",
+        imagePath: "assets/images/aliens/asset_alien_vanguard.png",
         specs: { manufacturer: "SpaceForce R&D", power: "Passive", mass: "1,500 kg", reliability: "99.9% MTBF" },
         shipConfig: { type: 'interceptor' },
         gamification: { bountyMultiplier: 1.1, marketMultiplier: 1.0, spawnModifier: -0.02 }
@@ -49,7 +49,7 @@ export const militarySystems = [
         code: "047",
         icon: "🧠",
         effect: "+40% Fire Rate, +15% Recharge Rate",
-        imagePath: "/sys_aegis_7.png",
+        imagePath: "assets/images/systems/sys_aegis_7.png",
         specs: { manufacturer: "Lockheed Martin Space", power: "2.4 MW", mass: "850 kg", reliability: "99.7% MTBF" },
         gamification: { bountyMultiplier: 1.15, marketMultiplier: 0.98, spawnModifier: 0.02 }
     },
@@ -63,7 +63,7 @@ export const militarySystems = [
         code: "112",
         icon: "🎯",
         effect: "Unlocks Orbital Strike Capability",
-        imagePath: "/orbital warfare.jpg",
+        imagePath: "assets/images/gallery/orbital warfare.jpg",
         specs: { manufacturer: "Raytheon Technologies", power: "8.5 MW Peak", mass: "1,200 kg", reliability: "98.2% MTBF" }
     },
     {
@@ -76,7 +76,7 @@ export const militarySystems = [
         code: "089",
         icon: "📡",
         effect: "Jamming Radius +50%, Enemy Lock -30%",
-        imagePath: "/serpents.jpg",
+        imagePath: "assets/images/gallery/serpents.jpg",
         specs: { manufacturer: "Northrop Grumman", power: "1.8 MW", mass: "420 kg", reliability: "99.1% MTBF" }
     },
 
@@ -91,7 +91,7 @@ export const militarySystems = [
         code: "A02",
         icon: "📦",
         effect: "Primary Fire: +25% Damage, Green Tracers",
-        imagePath: "/7.jpg",
+        imagePath: "assets/images/gallery/7.jpg",
         specs: { manufacturer: "Sol Munitions", count: "1,000 Units", mass: "120 kg", projectile: "High-Energy Plasma" }
     },
     {
@@ -104,7 +104,7 @@ export const militarySystems = [
         code: "A05",
         icon: "⚡",
         effect: "Primary Fire: Lowers Enemy Speed, Blue Tracers",
-        imagePath: "/serpents.jpg",
+        imagePath: "assets/images/gallery/serpents.jpg",
         specs: { manufacturer: "Tesla Orbital", count: "800 Units", mass: "150 kg", projectile: "Charged Ions" }
     },
     {
@@ -117,7 +117,7 @@ export const militarySystems = [
         code: "A09",
         icon: "🌀",
         effect: "Primary Fire: Small Area Damage, Blue Tracers",
-        imagePath: "/ammo_vortex.png",
+        imagePath: "assets/images/effects/ammo_vortex.png",
         specs: { manufacturer: "Void Dynamics", count: "500 Units", mass: "200 kg", projectile: "Miniature Singularity" }
     },
 
@@ -132,7 +132,7 @@ export const militarySystems = [
         code: "S01",
         icon: "💎",
         effect: "Armor Integrity +25%, Damage Mitigation +10%",
-        imagePath: "/sentile.jpg",
+        imagePath: "assets/images/gallery/sentile.jpg",
         rarity: "Uncommon",
         specs: { manufacturer: "Vulcan Foundries", power: "Passive", mass: "340 kg", reliability: "99.9% MTBF" }
     },
@@ -146,7 +146,7 @@ export const militarySystems = [
         code: "S04",
         icon: "🔋",
         effect: "Shield Recharge Rate +30%, Boost Cooldown -15%",
-        imagePath: "/space comms.jpg",
+        imagePath: "assets/images/gallery/space comms.jpg",
         rarity: "Rare",
         specs: { manufacturer: "Tesla Orbital", power: "0.8 MW Draw", mass: "120 kg", reliability: "98.5% MTBF" }
     },
@@ -160,7 +160,7 @@ export const militarySystems = [
         code: "S09",
         icon: "🔥",
         effect: "Max Speed +20%, Maneuverability +15%",
-        imagePath: "/spaceforce sharks.jpg",
+        imagePath: "assets/images/gallery/spaceforce sharks.jpg",
         rarity: "Rare",
         specs: { manufacturer: "Cochrane Propulsion", power: "1.2 MW Draw", mass: "85 kg", reliability: "97.2% MTBF" }
     },
@@ -176,7 +176,7 @@ export const militarySystems = [
         code: "S2",
         icon: "🛡️",
         effect: "+60% Shield Capacity",
-        imagePath: "/orbital warfare.jpg",
+        imagePath: "assets/images/gallery/orbital warfare.jpg",
         specs: { manufacturer: "Aegis Dynamics", power: "4.5 MW", mass: "300 kg", reliability: "99.9% MTBF" }
     },
     {
@@ -189,7 +189,7 @@ export const militarySystems = [
         code: "P01",
         icon: "✨",
         effect: "+30% Shield Capacity, Fast Recharge",
-        imagePath: "/space comms.jpg",
+        imagePath: "assets/images/gallery/space comms.jpg",
         specs: { manufacturer: "Raytheon", power: "3.2 MW", mass: "200 kg", reliability: "98.5% MTBF" }
     },
 
@@ -204,7 +204,7 @@ export const militarySystems = [
         code: "W04",
         icon: "🚀",
         effect: "+40% Speed, +20% Maneuverability",
-        imagePath: "/eng_warp_drive.png",
+        imagePath: "assets/images/systems/eng_warp_drive.png",
         specs: { manufacturer: "Cochrane Propulsion", power: "10 MW", mass: "600 kg", reliability: "95% MTBF" }
     },
 
@@ -219,7 +219,7 @@ export const militarySystems = [
         code: "T99",
         icon: "🎯",
         effect: "+50% Critical Damage",
-        imagePath: "/ghosts.jpg",
+        imagePath: "assets/images/gallery/ghosts.jpg",
         specs: { manufacturer: "DSI Black Ops", power: "1.5 MW", mass: "50 kg", reliability: "100% MTBF" }
     },
 
@@ -234,7 +234,7 @@ export const militarySystems = [
         code: "A01",
         icon: "🧠",
         effect: "+20% Fire Rate, Auto-Aim Assist",
-        imagePath: "/asset_alien_nordic.png",
+        imagePath: "assets/images/aliens/asset_alien_nordic.png",
         specs: { manufacturer: "Helix Biotech", power: "0.5 MW", mass: "10 kg", reliability: "99.2% MTBF" }
     },
 
@@ -249,7 +249,7 @@ export const militarySystems = [
         code: "901",
         icon: "⛴️",
         effect: "Unlocks Bomber Class (High Armor, Low Speed)",
-        imagePath: "/orbital warfare.jpg",
+        imagePath: "assets/images/gallery/orbital warfare.jpg",
         specs: { manufacturer: "Ironworks Inc", power: "Passive", mass: "4,500 kg", reliability: "99.9% MTBF" },
         shipConfig: { type: 'bomber' }
     },
@@ -263,7 +263,7 @@ export const militarySystems = [
         code: "902",
         icon: "✈️",
         effect: "Unlocks Scout Class (High Speed, Low Armor)",
-        imagePath: "/ghosts.jpg",
+        imagePath: "assets/images/gallery/ghosts.jpg",
         specs: { manufacturer: "Void Works", power: "Passive", mass: "800 kg", reliability: "98.5% MTBF" },
         shipConfig: { type: 'scout' }
     },
@@ -277,7 +277,7 @@ export const militarySystems = [
         code: "905",
         icon: "🚀",
         effect: "Unlocks Prototype Model (Balanced Stats)",
-        imagePath: "/spaceforce sharks.jpg",
+        imagePath: "assets/images/gallery/spaceforce sharks.jpg",
         specs: { manufacturer: "SpaceForce R&D", power: "Passive", mass: "1,200 kg", reliability: "99.0% MTBF" },
         shipConfig: { type: 'interceptor' } 
     },
@@ -293,7 +293,7 @@ export const militarySystems = [
         code: "204",
         icon: "👁️",
         effect: "+20% Damage, +15% Score Multiplier",
-        imagePath: "/sys_sentinel_array.png",
+        imagePath: "assets/images/systems/sys_sentinel_array.png",
         specs: { manufacturer: "DSI Black Ops", power: "1.2 MW", mass: "320 kg", reliability: "99.9% MTBF" }
     },
     {
@@ -306,7 +306,7 @@ export const militarySystems = [
         code: "888",
         icon: "🔨",
         effect: "+50% Damage, Unlocks Thor's Hammer Protocol",
-        imagePath: "/orbital warfare.jpg",
+        imagePath: "assets/images/gallery/orbital warfare.jpg",
         specs: { manufacturer: "Asgardian Vanguard", power: "12 MW Peak", mass: "2,100 kg", reliability: "97.5% MTBF" }
     },
 
@@ -322,7 +322,7 @@ export const militarySystems = [
         icon: "⚛️",
         rarity: "Epic",
         effect: "Grants Auto-Evasion, +10% Shield Cap",
-        imagePath: "/sub_quantum_anchor.png",
+        imagePath: "assets/images/systems/sub_quantum_anchor.png",
         specs: { manufacturer: "Builders Foundation", power: "Sub-Spatial", mass: "0.01 kg", reliability: "Unknown" }
     },
     {
@@ -336,7 +336,7 @@ export const militarySystems = [
         icon: "❄️",
         rarity: "Rare",
         effect: "+35% Fire Rate, Prevents Heat Decay",
-        imagePath: "/5.jpg",
+        imagePath: "assets/images/gallery/5.jpg",
         specs: { manufacturer: "Helix Lab-6", power: "0.5 MW", mass: "180 kg", reliability: "98.8% MTBF" }
     },
     {
@@ -350,7 +350,7 @@ export const militarySystems = [
         icon: "⛵",
         rarity: "Uncommon",
         effect: "+25% Speed, +20% Maneuverability",
-        imagePath: "/2.webp",
+        imagePath: "assets/images/backgrounds/2.webp",
         specs: { manufacturer: "Cochrane Propulsion", power: "Ambient", mass: "45 kg", reliability: "99.5% MTBF" }
     },
     {
@@ -364,7 +364,7 @@ export const militarySystems = [
         icon: "🔋",
         rarity: "Rare",
         effect: "+40% UNI Credit Multiplier, -5% Max Speed",
-        imagePath: "/sub_plasma_collector.png",
+        imagePath: "assets/images/systems/sub_plasma_collector.png",
         specs: { manufacturer: "Crimson Salvage Corp", power: "0.2 MW", mass: "90 kg", reliability: "94.0% MTBF" }
     },
     {
@@ -377,7 +377,7 @@ export const militarySystems = [
         code: "CPU-X",
         icon: "🧠",
         effect: "+25% Score Multiplier, +10% Fire Rate",
-        imagePath: "/sys_hyper_processor.png",
+        imagePath: "assets/images/systems/sys_hyper_processor.png",
         specs: { manufacturer: "Void Dynamics", power: "5.5 MW", mass: "12 kg", reliability: "99.99% MTBF" }
     },
     {
@@ -391,7 +391,7 @@ export const militarySystems = [
         icon: "🛡️",
         rarity: "Common",
         effect: "+30% Armor Integrity, +10% Score Multiplier",
-        imagePath: "/sub_neutron_plating.png",
+        imagePath: "assets/images/systems/sub_neutron_plating.png",
         specs: { manufacturer: "Vulcan Foundries", power: "Passive", mass: "400 kg", reliability: "100% MTBF" }
     },
     {
@@ -405,7 +405,7 @@ export const militarySystems = [
         icon: "🌫️",
         rarity: "Rare",
         effect: "+25% Shield Capacity, -10% Speed",
-        imagePath: "/4.avif",
+        imagePath: "assets/images/backgrounds/4.avif",
         specs: { manufacturer: "Deep Space R&D", power: "2.1 MW", mass: "650 kg", reliability: "98.2% MTBF" }
     },
 
@@ -421,7 +421,7 @@ export const militarySystems = [
         icon: "🟢",
         rarity: "Epic",
         effect: "Grants temporary market price visibility and +10% sell value for 3 sorties",
-        imagePath: "/market_holo_trade_orb.png",
+        imagePath: "assets/images/market/market_holo_trade_orb.png",
         specs: { manufacturer: "Mercury Exchange", power: "Passive", mass: "0.8 kg", reliability: "99.0% MTBF" }
     },
     {
@@ -435,7 +435,7 @@ export const militarySystems = [
         icon: "🔶",
         rarity: "Legendary",
         effect: "Unlocks a hidden Codex entry and grants +50% score for 60s once per mission",
-        imagePath: "/market_precursor_relic.png",
+        imagePath: "assets/images/market/market_precursor_relic.png",
         specs: { provenance: "Unknown", power: "Unknown", mass: "0.02 kg", condition: "Stable (Ancient tech)" }
     },
     {
@@ -449,7 +449,7 @@ export const militarySystems = [
         icon: "🤖",
         rarity: "Rare",
         effect: "Increases credits multiplier by +30% and provides brief AI hints in Hangar",
-        imagePath: "/market_ai_core.png",
+        imagePath: "assets/images/market/market_ai_core.png",
         specs: { manufacturer: "Helix Syndicate (Black Ops)", power: "0.4 MW", mass: "6 kg", reliability: "97.5% MTBF" }
     }
 ];

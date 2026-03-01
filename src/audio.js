@@ -6,7 +6,7 @@ let tracksManifest = null;
 
 /**
  * Initialize audio context and load core SFX immediately.
- * Then attempt to fetch /assets/music/tracks.json and load listed music tracks.
+ * Then attempt to fetch /assets/audio/music/tracks.json and load listed music tracks.
  */
 export async function initAudio() {
     if (!audioCtx) {
@@ -15,14 +15,14 @@ export async function initAudio() {
     
     // Load immediate SFX
     await Promise.all([
-        loadSound('laser', 'assets/sounds/laser.mp3'),
-        loadSound('explosion', 'assets/sounds/explosion.mp3'),
-        loadSound('powerup', 'assets/sounds/powerup.mp3')
+        loadSound('laser', 'assets/audio/sfx/laser.mp3'),
+        loadSound('explosion', 'assets/audio/sfx/explosion.mp3'),
+        loadSound('powerup', 'assets/audio/sfx/powerup.mp3')
     ]);
 
     // Try to load tracks manifest and enqueue music tracks using resolved candidate URLs
     try {
-        const resp = await fetch('/assets/music/tracks.json');
+        const resp = await fetch('/assets/audio/music/tracks.json');
         if (resp.ok) {
             tracksManifest = await resp.json();
             if (tracksManifest && Array.isArray(tracksManifest.tracks)) {
@@ -49,9 +49,9 @@ export async function initAudio() {
         } else {
             // manifest fetch failed — attempt resilient loading of known defaults via resolver
             const defaults = [
-                { id: 'bgm', file: 'assets/music/bgm.mp3' },
-                { id: 'warp_theme', file: 'Polyverse_ The Warp Descent.mp3' },
-                { id: 'starpulse', file: 'Stardust Pulse.mp3' }
+                { id: 'bgm', file: 'assets/audio/music/bgm.mp3' },
+                { id: 'warp_theme', file: 'assets/audio/music/Polyverse_ The Warp Descent.mp3' },
+                { id: 'starpulse', file: 'assets/audio/music/Stardust Pulse.mp3' }
             ];
             await Promise.all(defaults.map(async (t) => {
                 const candidates = resolveAudioUrls(t.file);
@@ -63,9 +63,9 @@ export async function initAudio() {
     } catch (e) {
         // Best-effort fallback using resolver for known defaults
         const defaults = [
-            { id: 'bgm', file: 'assets/music/bgm.mp3' },
-            { id: 'warp_theme', file: 'Polyverse_ The Warp Descent.mp3' },
-            { id: 'starpulse', file: 'Stardust Pulse.mp3' }
+            { id: 'bgm', file: 'assets/audio/music/bgm.mp3' },
+            { id: 'warp_theme', file: 'assets/audio/music/Polyverse_ The Warp Descent.mp3' },
+            { id: 'starpulse', file: 'assets/audio/music/Stardust Pulse.mp3' }
         ];
         await Promise.all(defaults.map(async (t) => {
             const candidates = resolveAudioUrls(t.file);

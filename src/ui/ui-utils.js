@@ -84,7 +84,7 @@ export function createFlipCard(item, {
     const front = document.createElement('div');
     front.className = 'flip-card-front';
     
-    const imgPath = item.imagePath || 'asset_alien_vanguard.png';
+    const imgPath = item.imagePath || 'assets/images/aliens/asset_alien_vanguard.png';
     
     front.innerHTML = `
         <div class="card-image" style="background-image: url('${imgPath}')">

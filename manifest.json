@@ -13,7 +13,7 @@
   "lang": "en-US",
   "icons": [
     {
-      "src": "app_icon.png",
+      "src": "assets/images/icons/app_icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
@@ -25,7 +25,7 @@
       "name": "Launch Sortie",
       "short_name": "Launch",
       "url": "./index.html?action=launch",
-      "icons": [{ "src": "app_icon.png", "sizes": "512x512" }]
+      "icons": [{ "src": "assets/images/icons/app_icon.png", "sizes": "512x512" }]
     }
   ]
 }

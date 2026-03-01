@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="./src/styles.css">
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#06f9f9">
-    <link rel="apple-touch-icon" href="app_icon.png">
+    <link rel="apple-touch-icon" href="assets/images/icons/app_icon.png">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script id="tailwind-config">
         tailwind.config = {
@@ -47,7 +47,7 @@
     <!-- removed: large inline <style> block - moved to src/styles.css -->
 </head>
 <body>
-    <div id="loading-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#000; background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/1.jpg'); background-size: cover; background-position: center; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#0ff; font-family:'Orbitron', sans-serif;">
+    <div id="loading-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#000; background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('assets/images/gallery/1.jpg'); background-size: cover; background-position: center; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#0ff; font-family:'Orbitron', sans-serif;">
         <h1 style="margin-bottom:20px; text-shadow: 0 0 20px #0ff;">INITIALIZING SYSTEM...</h1>
         <div id="loading-status" style="font-size:12px; color:#555;">Loading Modules</div>
         <div id="error-log" style="color:#f00; font-family:monospace; margin-top:20px; white-space:pre-wrap; text-align:left; max-width:80%; display:none;"></div>
@@ -100,7 +100,7 @@
 
     <!-- Preload critical images -->
     <link rel="preload" as="image" href="assets/images/particle.png" type="image/png">
-    <link rel="preload" as="image" href="/eng_warp_drive.png" type="image/png">
+    <link rel="preload" as="image" href="assets/images/systems/eng_warp_drive.png" type="image/png">
     
     <script type="module" src="./src/websim-shim.js"></script>
     <script type="module" src="./src/main.js"></script>
