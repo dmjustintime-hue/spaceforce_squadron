@@ -2,6 +2,7 @@ import { store, actions } from './store.js';
 import { db } from './database.js';
 import { AccountantAgent } from './accounting.js';
 import { levels } from './data/levels.js';
+import { bindDelegated } from './ui/element-binder.js';
 
 export class HangarManager {
     constructor(game) {
@@ -16,24 +17,18 @@ export class HangarManager {
     }
 
     setupSectorTabs() {
-        const tabs = document.querySelectorAll('.sector-tab');
-        tabs.forEach(tab => {
-            tab.addEventListener('click', (e) => {
-                const sector = e.target.getAttribute('data-sector');
-                this.switchSector(sector);
-            });
+        // Use delegated event binding for sector tabs
+        bindDelegated(document, '.sector-tab', 'click', (e) => {
+            const sector = e.target.getAttribute('data-sector');
+            this.switchSector(sector);
         });
     }
 
     setupModeTabs() {
-        const modeTabs = document.querySelectorAll('.mode-tab');
-        if (!modeTabs.length) return;
-
-        modeTabs.forEach(tab => {
-            tab.addEventListener('click', (e) => {
-                const mode = e.currentTarget.getAttribute('data-mode');
-                this.switchMode(mode);
-            });
+        // Use delegated event binding for mode tabs
+        bindDelegated(document, '.mode-tab', 'click', (e) => {
+            const mode = e.currentTarget.getAttribute('data-mode');
+            this.switchMode(mode);
         });
 
         // Ensure initial visual state

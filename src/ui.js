@@ -87,9 +87,13 @@ export class UIManager {
             });
         }
         
-        // Start Audio on Interaction
-        const startAudio = () => {
-             initAudio();
+        // Start Audio on Interaction (desktop/mobile)
+        const startAudio = async () => {
+             try {
+                 await initAudio();
+             } catch (e) {
+                 console.warn('startAudio/initAudio error:', e);
+             }
              startMusic();
         };
         window.addEventListener('click', startAudio, { once: true });
@@ -103,6 +107,7 @@ export class UIManager {
         const isTouch = window.matchMedia("(hover: none)").matches;
         if (isTouch) {
             store.dispatch({ type: actions.SET_TOUCH, payload: true }); 
+            console.log('Touch device detected, enabling touch controls');
             
             // Try to enable gyro on first interaction for mobile
             const enableGyroOnInteract = () => {
@@ -133,12 +138,15 @@ export class UIManager {
             // Desktop: Enable Mouse Controls by default
             const state = store.getState();
             if (!state.mouseControls) {
+                console.log('Desktop detected, auto-enabling mouse controls');
                 store.dispatch({ type: actions.TOGGLE_MOUSE });
             }
         }
 
         // Store Subscription
         this.unsubscribe = store.subscribe((state) => this.render(state));
+        // render once with current state so HUD and toggles start in sync
+        this.render(store.getState());
         
         // Finalize Codex Init (Rank grid etc)
         this.codexController.init();
@@ -213,34 +221,27 @@ export class UIManager {
             loadoutEl.style.display = 'none';
         }
         
-        // Settings Buttons
+        // Settings toggles reflect store state immediately
+        // We only have a single element per setting, so update text once.
         const gyroBtn = document.getElementById('gyro-toggle');
         if (gyroBtn) {
-            gyroBtn.innerText = state.gyroEnabled ? 'ENABLED' : 'DISABLED';
+            const text = state.gyroEnabled ? 'ON' : 'OFF';
+            gyroBtn.innerText = text;
             gyroBtn.classList.toggle('active', state.gyroEnabled);
         }
 
         const touchBtn = document.getElementById('touch-toggle');
         if (touchBtn) {
-            touchBtn.innerText = state.touchControls ? 'ENABLED' : 'DISABLED';
+            const text = state.touchControls ? 'ON' : 'OFF';
+            touchBtn.innerText = text;
             touchBtn.classList.toggle('active', state.touchControls);
         }
 
         const mouseBtn = document.getElementById('mouse-toggle');
         if (mouseBtn) {
-            mouseBtn.innerText = state.mouseControls ? 'ON' : 'OFF';
+            const text = state.mouseControls ? 'ON' : 'OFF';
+            mouseBtn.innerText = text;
             mouseBtn.classList.toggle('active', state.mouseControls);
-        }
-        
-        // Settings labels adjustment (shorter for grid layout)
-        const gyroBtnLabel = document.getElementById('gyro-toggle');
-        if (gyroBtnLabel) {
-            gyroBtnLabel.innerText = state.gyroEnabled ? 'ON' : 'OFF';
-        }
-
-        const touchBtnLabel = document.getElementById('touch-toggle');
-        if (touchBtnLabel) {
-            touchBtnLabel.innerText = state.touchControls ? 'ON' : 'OFF';
         }
 
         // Visibility of Joysticks

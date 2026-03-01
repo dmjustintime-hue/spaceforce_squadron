@@ -1,16 +1,20 @@
 import * as THREE from 'three';
+import { AnimationBase } from './animation-base.js';
 
 /**
  * Landing Page HUD Animation
  * Handles the floating 'SECTOR ALPHA' tactical overlay for Level 1.
+ * Extends AnimationBase for consistent lifecycle management.
  */
-export class LandingHUDAnimation {
-    constructor(scene) {
-        this.scene = scene;
+export class LandingHUDAnimation extends AnimationBase {
+    constructor(scene, options = {}) {
+        super(scene, options);
         this.mesh = null;
     }
 
     init() {
+        super.init();
+        
         const loader = new THREE.TextureLoader();
         loader.load('sflev.png', (tex) => {
             const ratio = tex.image ? (tex.image.width / tex.image.height) : 2.0; 
@@ -31,7 +35,10 @@ export class LandingHUDAnimation {
         });
     }
 
-    update(time) {
+    /**
+     * Override onUpdate to handle landing HUD animation
+     */
+    onUpdate(time) {
         if (!this.mesh) return;
 
         // Oscillate height and opacity for holographic effect
@@ -50,5 +57,6 @@ export class LandingHUDAnimation {
             if (this.mesh.material) this.mesh.material.dispose();
             this.mesh = null;
         }
+        super.clear();
     }
 }

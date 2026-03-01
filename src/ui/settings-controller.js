@@ -18,8 +18,19 @@ export class SettingsController {
         const crtBtn = document.getElementById('crt-toggle');
         const bloomBtn = document.getElementById('bloom-toggle');
 
+        // simple state-sync helper
+        const syncToggle = (btn, prop) => {
+            if (!btn) return;
+            const state = store.getState();
+            btn.innerText = state[prop] ? 'ON' : 'OFF';
+            btn.classList.toggle('active', !!state[prop]);
+        };
+
         if (settingsBtn && settingsModal) {
-            settingsBtn.addEventListener('click', () => settingsModal.classList.add('open'));
+            settingsBtn.addEventListener('click', () => {
+                console.log('Settings button clicked');
+                settingsModal.classList.add('open');
+            });
         }
         if (closeSettings && settingsModal) {
             closeSettings.addEventListener('click', () => settingsModal.classList.remove('open'));
@@ -37,14 +48,28 @@ export class SettingsController {
             });
         }
         if (gyroBtn) {
-            gyroBtn.addEventListener('click', () => this.handleGyroToggle());
+            gyroBtn.addEventListener('click', () => {
+                console.log('Gyro toggle pressed');
+                this.handleGyroToggle();
+            });
         }
         if (touchBtn) {
-            touchBtn.addEventListener('click', () => store.dispatch({ type: actions.TOGGLE_TOUCH }));
+            touchBtn.addEventListener('click', () => {
+                store.dispatch({ type: actions.TOGGLE_TOUCH });
+                syncToggle(touchBtn, 'touchControls');
+            });
         }
         if (mouseBtn) {
-            mouseBtn.addEventListener('click', () => store.dispatch({ type: actions.TOGGLE_MOUSE }));
+            mouseBtn.addEventListener('click', () => {
+                store.dispatch({ type: actions.TOGGLE_MOUSE });
+                syncToggle(mouseBtn, 'mouseControls');
+            });
         }
+
+        // sync initial toggle labels immediately
+        syncToggle(gyroBtn, 'gyroEnabled');
+        syncToggle(touchBtn, 'touchControls');
+        syncToggle(mouseBtn, 'mouseControls');
 
         if (brightnessSlider) {
             // Set initial value from renderer

@@ -1,18 +1,24 @@
 import * as THREE from 'three';
+import { AnimationBase } from './animation-base.js';
 
 /**
  * Sparkling Stardust Animation
  * Handles the persistent cyan flickering particles used across all sectors.
+ * Extends AnimationBase for consistent lifecycle management.
  */
-export class StardustAnimation {
-    constructor(scene) {
-        this.scene = scene;
+export class StardustAnimation extends AnimationBase {
+    constructor(scene, options = {}) {
+        super(scene, options);
         this.mesh = null;
         this.seeds = null;
         this.particleTexture = null;
+        this.worldSpeed = options.worldSpeed || 0;
+        this.lateralShift = options.lateralShift || 0;
     }
 
     init() {
+        super.init();
+        
         const count = 1800; // Significantly increased density for better visibility
         const geo = new THREE.BufferGeometry();
         const pos = new Float32Array(count * 3);
@@ -56,7 +62,10 @@ export class StardustAnimation {
         this.scene.add(this.mesh);
     }
 
-    update(dt, time, worldSpeed, lateralShift) {
+    /**
+     * Override onUpdate to handle stardust-specific animation
+     */
+    onUpdate(time, deltaTime) {
         if (!this.mesh || !this.seeds) return;
 
         const colors = this.mesh.geometry.attributes.color.array;
@@ -73,8 +82,8 @@ export class StardustAnimation {
 
             // Movement logic: sync with world speed and lateral curve
             // Factor down speed slightly for more graceful "stardust" feel vs warp streaks
-            positions[i * 3 + 2] += (worldSpeed * 0.4) * dt;
-            positions[i * 3] += lateralShift * 0.4;
+            positions[i * 3 + 2] += (this.worldSpeed * 0.4) * deltaTime;
+            positions[i * 3] += this.lateralShift * 0.4;
 
             // Recycle particles that move behind the camera
             // 80 is a safer buffer for various camera modes
@@ -89,6 +98,14 @@ export class StardustAnimation {
         this.mesh.geometry.attributes.position.needsUpdate = true;
     }
 
+    /**
+     * Set animation parameters
+     */
+    setParameters(worldSpeed, lateralShift) {
+        this.worldSpeed = worldSpeed;
+        this.lateralShift = lateralShift;
+    }
+
     clear() {
         if (this.mesh) {
             this.scene.remove(this.mesh);
@@ -96,5 +113,6 @@ export class StardustAnimation {
             if (this.mesh.material) this.mesh.material.dispose();
             this.mesh = null;
         }
+        super.clear();
     }
 }

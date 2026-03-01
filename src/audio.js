@@ -11,6 +11,12 @@ let tracksManifest = null;
 export async function initAudio() {
     if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    } else if (audioCtx.state === 'suspended') {
+        try {
+            await audioCtx.resume();
+        } catch (e) {
+            console.warn('AudioContext resume failed:', e);
+        }
     }
     
     // Load immediate SFX
