@@ -1,0 +1,64 @@
+<div id="logs-modal" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(5,15,15,0.98); z-index:120; pointer-events:auto; overflow-y:auto; font-family:'Orbitron', sans-serif;">
+    <div class="max-w-4xl mx-auto py-12 px-6">
+        <div class="flex justify-between items-center mb-8 border-b border-primary/20 pb-6">
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-primary text-4xl">history_edu</span>
+                <div>
+                    <h1 class="text-3xl font-bold tracking-widest text-white uppercase neon-text transform -skew-x-6">Squadron Logs</h1>
+                    <p class="text-[9px] text-primary/60 tracking-[0.3em] uppercase mt-1">Inter-Pilot Communication Terminal // Encrypted</p>
+                </div>
+            </div>
+            <button id="close-logs-btn" class="hud-btn" style="border-radius: 999px;">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left: Actions & Stats -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="glass-panel p-6 border-t-2 border-primary">
+                    <h3 class="text-sm font-bold text-white mb-4 uppercase tracking-widest">Transmit Entry</h3>
+                    <p class="text-[10px] text-gray-400 mb-6 leading-relaxed">Broadcast mission reports, hazard warnings, or status updates to all active squadron members.</p>
+                    
+                    <button id="post-log-btn" class="w-full bg-primary hover:bg-white text-black font-bold py-4 rounded text-xs tracking-widest uppercase transition-all shadow-[0_0_20px_rgba(6,249,249,0.2)] flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-sm">send</span>
+                        New Log Entry
+                    </button>
+                </div>
+
+                <div class="bg-black/40 p-5 rounded border border-white/5">
+                    <h4 class="text-[10px] text-primary/60 font-bold uppercase mb-3 tracking-widest">Global Comms Status</h4>
+                    <div class="space-y-2 text-[10px]">
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">RELAY NODES</span>
+                            <span class="text-white">ACTIVE</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">SIGNAL STRENGTH</span>
+                            <span class="text-primary">94%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">ENCRYPTION</span>
+                            <span class="text-white">AES-4096-N</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Log Feed -->
+            <div class="lg:col-span-2">
+                <div class="flex items-center justify-between mb-4 px-2">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-[0.2em]">Pilot Log Feed</h3>
+                    <button id="refresh-logs-btn" class="text-[10px] text-primary hover:text-white uppercase flex items-center gap-1 transition-colors">
+                        <span class="material-symbols-outlined text-xs">sync</span> Refresh
+                    </button>
+                </div>
+                
+                <div id="logs-feed-list" class="space-y-4 max-h-[600px] overflow-y-auto pr-2 scrollbar-hide">
+                    <!-- Logs injected here -->
+                    <div class="text-center py-20 text-primary/20 animate-pulse uppercase text-xs tracking-widest">Establishing Secure Connection...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

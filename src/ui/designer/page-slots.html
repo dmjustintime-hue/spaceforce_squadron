@@ -1,0 +1,68 @@
+<div id="designer-page-slots" class="designer-page page-right">
+    <div style="display:flex; flex-direction:column; height:100%;">
+        <div style="border-bottom:1px solid rgba(6,249,249,0.2); padding-bottom:15px; margin-bottom:25px;">
+            <h3 style="color:#fff; margin:0; text-transform:uppercase; letter-spacing:3px; font-size:18px;">Hull Configuration</h3>
+            <p style="color:rgba(6,249,249,0.5); font-size:9px; margin-top:5px;">MAPPING_MODULAR_ATTACHMENT_POINTS</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; flex:1; overflow-y:auto; padding-right:10px;" class="custom-scrollbar">
+            <!-- Hull Slot -->
+            <div class="loadout-slot-box" data-slot="hull" style="background:rgba(0,0,0,0.6); border:1px solid #333; border-left:4px solid #fff; padding:12px; cursor:pointer; position:relative; min-height:80px;">
+                <div style="font-size:8px; color:#888; text-transform:uppercase; margin-bottom:6px;">Hull Frame</div>
+                <div class="slot-content" style="color:#fff; font-size:11px; font-weight:bold;">INTERCEPTOR</div>
+                <div class="slot-image" style="position:absolute; right:8px; top:8px; width:54px; height:54px; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1); border-radius:2px; display:none; background-size:cover; background-position:center;"></div>
+            </div>
+            <!-- Core System Slot -->
+            <div class="loadout-slot-box" data-slot="core" style="background:rgba(0,0,0,0.6); border:1px solid #333; border-left:4px solid #0ff; padding:12px; cursor:pointer; position:relative; min-height:80px;">
+                <div style="font-size:8px; color:#888; text-transform:uppercase; margin-bottom:6px;">Core System</div>
+                <div class="slot-content" style="color:#fff; font-size:11px; font-weight:bold;">NONE</div>
+                <div class="slot-image" style="position:absolute; right:8px; top:8px; width:54px; height:54px; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1); border-radius:2px; display:none; background-size:cover; background-position:center;"></div>
+            </div>
+            <!-- Shields Slot -->
+            <div class="loadout-slot-box" data-slot="shields" style="background:rgba(0,0,0,0.6); border:1px solid #333; border-left:4px solid #3b82f6; padding:12px; cursor:pointer; position:relative; min-height:80px;">
+                <div style="font-size:8px; color:#888; text-transform:uppercase; margin-bottom:6px;">Shield Gen</div>
+                <div class="slot-content" style="color:#fff; font-size:11px; font-weight:bold;">EMPTY</div>
+                <div class="slot-image" style="position:absolute; right:8px; top:8px; width:54px; height:54px; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1); border-radius:2px; display:none; background-size:cover; background-position:center;"></div>
+            </div>
+            <!-- Engine Slot -->
+            <div class="loadout-slot-box" data-slot="engine" style="background:rgba(0,0,0,0.6); border:1px solid #333; border-left:4px solid #f97316; padding:12px; cursor:pointer; position:relative; min-height:80px;">
+                <div style="font-size:8px; color:#888; text-transform:uppercase; margin-bottom:6px;">Engine Sys</div>
+                <div class="slot-content" style="color:#fff; font-size:11px; font-weight:bold;">STANDARD</div>
+                <div class="slot-image" style="position:absolute; right:8px; top:8px; width:54px; height:54px; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1); border-radius:2px; display:none; background-size:cover; background-position:center;"></div>
+            </div>
+            <!-- Tactical Slot -->
+            <div class="loadout-slot-box" data-slot="tactical" style="background:rgba(0,0,0,0.6); border:1px solid #333; border-left:4px solid #ef4444; padding:12px; cursor:pointer; position:relative; min-height:80px;">
+                <div style="font-size:8px; color:#888; text-transform:uppercase; margin-bottom:6px;">Tactical Suite</div>
+                <div class="slot-content" style="color:#fff; font-size:11px; font-weight:bold;">EMPTY</div>
+                <div class="slot-image" style="position:absolute; right:8px; top:8px; width:54px; height:54px; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1); border-radius:2px; display:none; background-size:cover; background-position:center;"></div>
+            </div>
+            <!-- Avionics Slot -->
+            <div class="loadout-slot-box" data-slot="cockpit" style="background:rgba(0,0,0,0.6); border:1px solid #333; border-left:4px solid #10b981; padding:12px; cursor:pointer; position:relative; min-height:80px;">
+                <div style="font-size:8px; color:#888; text-transform:uppercase; margin-bottom:6px;">Avionics</div>
+                <div class="slot-content" style="color:#fff; font-size:11px; font-weight:bold;">BASIC</div>
+                <div class="slot-image" style="position:absolute; right:8px; top:8px; width:54px; height:54px; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1); border-radius:2px; display:none; background-size:cover; background-position:center;"></div>
+            </div>
+            <!-- Ammo Slot -->
+            <div class="loadout-slot-box" data-slot="ammo" style="background:rgba(0,0,0,0.6); border:1px solid #333; border-left:4px solid #ff0; padding:12px; cursor:pointer; position:relative; min-height:80px;">
+                <div style="font-size:8px; color:#888; text-transform:uppercase; margin-bottom:6px;">Ammunition</div>
+                <div class="slot-content" style="color:#fff; font-size:11px; font-weight:bold;">STANDARD</div>
+                <div class="slot-image" style="position:absolute; right:8px; top:8px; width:54px; height:54px; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1); border-radius:2px; display:none; background-size:cover; background-position:center;"></div>
+            </div>
+            <!-- Subsystems -->
+            <div class="loadout-slot-box" data-slot="sub1" style="background:rgba(0,0,0,0.6); border:1px solid #333; border-left:4px solid #a855f7; padding:12px; cursor:pointer; position:relative; min-height:80px;">
+                <div style="font-size:8px; color:#888; text-transform:uppercase; margin-bottom:6px;">Subsystem A</div>
+                <div class="slot-content" style="color:#fff; font-size:11px; font-weight:bold;">EMPTY</div>
+                <div class="slot-image" style="position:absolute; right:8px; top:8px; width:54px; height:54px; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1); border-radius:2px; display:none; background-size:cover; background-position:center;"></div>
+            </div>
+            <div class="loadout-slot-box" data-slot="sub2" style="background:rgba(0,0,0,0.6); border:1px solid #333; border-left:4px solid #a855f7; padding:12px; cursor:pointer; position:relative; min-height:80px;">
+                <div style="font-size:8px; color:#888; text-transform:uppercase; margin-bottom:6px;">Subsystem B</div>
+                <div class="slot-content" style="color:#fff; font-size:11px; font-weight:bold;">EMPTY</div>
+                <div class="slot-image" style="position:absolute; right:8px; top:8px; width:54px; height:54px; background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.1); border-radius:2px; display:none; background-size:cover; background-position:center;"></div>
+            </div>
+        </div>
+        
+        <div style="margin-top:20px; text-align:center; padding:15px; border-top:1px solid rgba(6,249,249,0.1);">
+            <p style="color:#888; font-size:9px; font-style:italic;">"Selecting a slot will open the integration menu."</p>
+        </div>
+    </div>
+</div>

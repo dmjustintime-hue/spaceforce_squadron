@@ -1,0 +1,63 @@
+<div class="hud-top" id="game-hud" style="display:none; padding: 1rem 1.5rem; background: linear-gradient(to bottom, rgba(15,35,35,0.9), transparent); pointer-events: none;">
+    <!-- LEFT: Pilot Status -->
+    <div class="flex items-center gap-3 pointer-events-auto">
+        <div id="pilot-avatar-hud" class="w-12 h-12 rounded-lg bg-cover bg-center border border-primary shadow-[0_0_10px_rgba(6,249,249,0.3)]"></div>
+        <div class="flex flex-col">
+            <span id="hud-rank-chip" class="text-[10px] text-primary font-bold tracking-widest uppercase border border-primary/30 px-1.5 rounded w-fit mb-0.5 bg-black/40">RECRUIT</span>
+            <div class="flex flex-col">
+                <span class="text-[10px] text-gray-400 uppercase tracking-tighter">Current Score</span>
+                <div id="score" class="text-xl font-bold text-white leading-none neon-text">000,000</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real-time Presence / Party -->
+    <div id="player-presence" class="flex items-center gap-2 pointer-events-auto" style="margin-left:12px;">
+        <!-- Populated dynamically by MultiplayerManager -->
+    </div>
+
+    <!-- CENTER: Controls -->
+    <div class="hud-controls flex gap-3 pointer-events-auto items-center">
+        <button id="camera-btn" class="p-2 rounded border border-primary/30 bg-background-dark/80 text-white hover:bg-primary/20 transition-all">
+            <span class="material-symbols-outlined" style="font-size: 20px;">videocam</span>
+        </button>
+        <button id="chat-toggle-btn" class="p-2 rounded border border-primary/30 bg-background-dark/80 text-white hover:bg-primary/20 transition-all">
+            <span class="material-symbols-outlined" style="font-size: 20px;">chat</span>
+        </button>
+        <button id="leaderboard-toggle-btn" class="p-2 rounded border border-primary/30 bg-background-dark/80 text-white hover:bg-primary/20 transition-all">
+            <span class="material-symbols-outlined" style="font-size: 20px;">military_tech</span>
+        </button>
+        <button id="settings-btn" class="p-2 rounded border border-primary/30 bg-background-dark/80 text-white hover:bg-primary/20 transition-all">
+            <span class="material-symbols-outlined" style="font-size: 20px;">settings</span>
+        </button>
+    </div>
+
+    <!-- RIGHT: Vitals -->
+    <div class="flex flex-col items-end gap-1 w-64 pointer-events-auto">
+        <div class="flex w-full justify-between items-end px-1">
+            <span class="text-[10px] font-bold text-primary tracking-widest">SHIELD INTEGRITY</span>
+            <span class="text-xs text-white font-mono" id="health-percent-text">100%</span>
+        </div>
+        <div class="w-full h-2.5 bg-black/60 border border-primary/20 rounded-full overflow-hidden skew-x-[-12deg]">
+            <div id="health-fill" class="h-full bg-primary shadow-[0_0_10px_#06f9f9] transition-all duration-300" style="width: 100%;"></div>
+        </div>
+        <div id="active-loadout" class="mt-2 text-[9px] text-primary/60 text-right opacity-80 max-w-[200px] font-mono leading-tight"></div>
+    </div>
+</div>
+<div id="leaderboard">
+    <h3>Top Pilots</h3>
+    <div id="lb-list"></div>
+</div>
+<div id="chat-container">
+    <div id="chat-header" style="background:rgba(6,249,249,0.1); border-bottom:1px solid rgba(6,249,249,0.3); padding:4px 10px; font-size:10px; color:#0ff; display:flex; align-items:center; gap:8px; font-weight:bold; letter-spacing:0.1em; pointer-events:none; backdrop-filter:blur(4px);">
+        <span class="material-symbols-outlined" style="font-size:14px;">hub</span>
+        TACTICAL COMMS
+    </div>
+    <div id="chat-messages">
+        <div class="chat-msg system"><span class="chat-text">System initialized...</span></div>
+    </div>
+    <div id="chat-input-wrapper" style="display:flex; align-items:center; background:rgba(0, 20, 40, 0.9); border:1px solid #0ff; pointer-events:auto;">
+        <span class="material-symbols-outlined" style="padding-left:10px; font-size:18px; opacity:0.6; color:#0ff;">keyboard</span>
+        <input type="text" id="chat-input" placeholder="Chat or ask /ai..." style="background:transparent; border:none; outline:none; color:#fff; flex:1; padding:8px 10px; font-family:'Orbitron', sans-serif; font-size:12px;">
+    </div>
+</div>

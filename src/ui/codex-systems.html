@@ -1,0 +1,14 @@
+<h2 style="color:#fff; font-size:24px; margin-bottom:20px; text-transform:uppercase; display:flex; justify-content:space-between; align-items:center;">
+    <span>Classified Systems & Subsystems</span>
+    <span style="font-size:12px; color:#0ff; font-family:monospace;">INTEL_VERSION_4.5</span>
+</h2>
+<!-- Filters for Codex Systems -->
+<div id="codex-system-filters" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; border-bottom:1px solid rgba(6,249,249,0.1); padding-bottom:12px;">
+    <button class="toggle-btn codex-system-filter active" data-filter="all" style="font-size:10px;">ALL</button>
+    <button class="toggle-btn codex-system-filter" data-filter="main" style="font-size:10px;">MAIN SYSTEMS</button>
+    <button class="toggle-btn codex-system-filter" data-filter="subsystem" style="font-size:10px;">SUBSYSTEMS</button>
+    <button class="toggle-btn codex-system-filter" data-filter="hull" style="font-size:10px;">HULLS</button>
+</div>
+<div id="codex-system-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:20px;">
+    <!-- Cards dynamically rendered via CodexController -->
+</div>

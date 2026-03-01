@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://spaceforce-squadron.websim.ai/sitemap.xml

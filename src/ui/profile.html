@@ -1,0 +1,87 @@
+<div id="profile-modal" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; z-index:110;" class="bg-background-dark/95 backdrop-blur-lg overflow-y-auto">
+    <div class="max-w-5xl mx-auto py-12 px-6">
+        <div class="flex justify-between items-center mb-8 border-b border-primary/20 pb-6">
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-primary text-4xl">badge</span>
+                <h1 class="text-4xl font-bold tracking-widest text-white uppercase neon-text transform -skew-x-6">Pilot Dossier</h1>
+            </div>
+            <button id="close-profile-btn" class="size-12 rounded-full glass-panel border-primary/30 text-primary hover:bg-primary hover:text-black transition-all">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- LEFT: Avatar & Identity -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="glass-panel p-1 rounded-xl border-l-4 border-primary shadow-lg overflow-hidden">
+                    <div id="pilot-avatar-modal" class="aspect-square bg-cover bg-center rounded-lg border border-white/10 group relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-xs text-primary font-bold uppercase tracking-widest">Biometric Match Found</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-black/40 p-5 rounded-lg border border-white/5">
+                    <span class="text-[10px] text-primary/60 uppercase tracking-widest font-bold block mb-1">Official Callsign</span>
+                    <div id="pilot-callsign-modal" class="text-2xl font-bold text-white tracking-widest font-mono">PILOT_X</div>
+                    <div class="mt-4 flex justify-between items-center text-xs">
+                        <span class="text-gray-500 uppercase">Credits (UNI)</span>
+                        <span id="pilot-credits-modal" class="text-primary font-bold text-lg tabular-nums">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Rank & Stats -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Rank Visualization -->
+                <div class="glass-panel p-6 rounded-xl border-t-2 border-primary/40 relative overflow-hidden">
+                    <div id="rank-patch" class="absolute top-2 right-4 text-7xl opacity-10 pointer-events-none"></div>
+                    <div class="flex flex-col mb-4">
+                        <span class="text-[10px] text-primary/80 uppercase tracking-[0.2em] font-bold mb-1">Current Military Status</span>
+                        <div id="rank-title" class="text-3xl font-bold text-white tracking-wider neon-text uppercase italic">RECRUIT</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <span class="text-[10px] text-gray-500 uppercase tracking-widest block mb-2">Service Medals</span>
+                            <div id="rank-medals" class="flex flex-wrap gap-1 min-h-[16px]"></div>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-gray-500 uppercase tracking-widest block mb-2">Campaign Pins</span>
+                            <div id="rank-pins" class="flex flex-wrap gap-1 min-h-[16px]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-black/30 p-4 rounded border border-white/5 hover:border-primary/20 transition-all">
+                        <p class="text-[9px] text-gray-500 uppercase mb-1">Missions</p>
+                        <div id="stat-total-games" class="text-2xl font-bold text-white">0</div>
+                    </div>
+                    <div class="bg-black/30 p-4 rounded border border-white/5 hover:border-primary/20 transition-all">
+                        <p class="text-[9px] text-gray-500 uppercase mb-1">High Score</p>
+                        <div id="stat-high-score" class="text-2xl font-bold text-primary">0</div>
+                    </div>
+                    <div class="bg-black/30 p-4 rounded border border-white/5 hover:border-primary/20 transition-all">
+                        <p class="text-[9px] text-gray-500 uppercase mb-1">Total Kills</p>
+                        <div id="stat-total-kills" class="text-2xl font-bold text-red-500">0</div>
+                    </div>
+                    <div class="bg-black/30 p-4 rounded border border-white/5 hover:border-primary/20 transition-all">
+                        <p class="text-[9px] text-gray-500 uppercase mb-1">Net Score</p>
+                        <div id="stat-total-score" class="text-2xl font-bold text-white/80">0</div>
+                    </div>
+                </div>
+
+                <!-- Inventory Section -->
+                <div class="bg-black/40 p-6 rounded-xl border border-white/5">
+                    <div class="flex justify-between items-center mb-4 border-b border-primary/20 pb-2">
+                        <h3 class="text-sm font-bold text-white uppercase tracking-widest">Active Inventory</h3>
+                        <span class="text-[9px] text-primary/40">SYSTEMS ONBOARD</span>
+                    </div>
+                    <div id="pilot-inventory-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-64 overflow-y-auto scrollbar-hide">
+                        <!-- Items injected via controller -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

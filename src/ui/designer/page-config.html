@@ -1,0 +1,30 @@
+<div id="designer-page-config" class="designer-page page-right">
+    <div style="display:flex; flex-direction:column; height:100%;">
+        <div style="border-bottom:1px solid #a855f7; padding-bottom:15px; margin-bottom:25px;">
+            <h3 style="color:#a855f7; margin:0; text-transform:uppercase; letter-spacing:3px; font-size:18px;">System Diagnostics</h3>
+            <p style="color:rgba(168,85,247,0.5); font-size:9px; margin-top:5px;">ANALYTICS_&_PERFORMANCE_TUNING</p>
+        </div>
+
+        <div style="flex:1; background:rgba(0,0,0,0.4); border:1px solid rgba(168,85,247,0.2); border-radius:4px; padding:20px; overflow-y:auto;" class="custom-scrollbar">
+            <h4 style="color:#fff; font-size:12px; margin-bottom:20px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:10px;">ACTIVE SIMULATION PARAMETERS</h4>
+            
+            <div id="detailed-analysis-list" style="display:flex; flex-direction:column; gap:15px;">
+                <!-- Detailed stat bars injected here -->
+            </div>
+
+            <div style="margin-top:40px; padding:20px; border:1px dashed rgba(168,85,247,0.3); border-radius:4px; background:rgba(168,85,247,0.05);">
+                <div style="color:#a855f7; font-size:10px; font-weight:bold; margin-bottom:10px; text-transform:uppercase;">Simulation Tuning</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <span style="color:#fff; font-size:11px;">HUD Brightness</span>
+                    <input type="range" style="accent-color:#a855f7; width:100px;">
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="color:#fff; font-size:11px;">Emissive Intensity</span>
+                    <input type="range" style="accent-color:#a855f7; width:100px;">
+                </div>
+            </div>
+        </div>
+
+        <button id="revert-designer-btn" style="margin-top:20px; padding:15px; background:rgba(0,0,0,0.3); border:1px solid #444; color:#888; font-family:'Orbitron'; font-size:10px; cursor:pointer; text-transform:uppercase; letter-spacing:2px;">Factory Reset Parameters</button>
+    </div>
+</div>

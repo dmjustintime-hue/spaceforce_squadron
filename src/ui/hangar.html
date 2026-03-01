@@ -1,0 +1,143 @@
+<div id="hangar-screen" style="display:flex; position:absolute; top:0; left:0; width:100%; height:100%; z-index:90; pointer-events:auto; flex-direction: column;">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 z-0 bg-cover bg-center opacity-30" style="background-image: url('/1.jpg');"></div>
+    <div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.1)_0%,rgba(0,0,0,0.8)_100%)]"></div>
+    <div class="absolute inset-0 z-0 opacity-10 pointer-events-none" style="background: repeating-linear-gradient(0deg, transparent, transparent 2px, #06f9f9 2px, #06f9f9 4px);"></div>
+
+    <!-- Top Navigation Header -->
+    <div class="relative z-20 flex justify-between items-center px-10 py-6 bg-gradient-to-b from-black/80 to-transparent">
+        <div class="flex items-center gap-8">
+            <div class="flex flex-col">
+                <h1 class="text-4xl font-bold tracking-[0.3em] text-white italic transform -skew-x-6">SPACEFORCE</h1>
+                <h2 class="text-xl font-light tracking-[0.6em] text-primary transform -skew-x-6">SQUADRON</h2>
+            </div>
+            
+            <!-- Pilot Status (Minimalist) -->
+            <div class="flex items-center gap-4 bg-black/40 border-l-2 border-primary px-4 py-2 backdrop-blur-md rounded-r">
+                <div id="pilot-avatar" class="size-10 border border-primary rounded-sm bg-cover bg-center"></div>
+                <div>
+                    <div id="pilot-callsign" class="text-xs font-bold text-white tracking-widest uppercase">
+                        <span>LOADING...</span>
+                    </div>
+                    <div class="flex gap-4 mt-0.5">
+                        <span class="text-[10px] text-primary/80">UNI: <span id="menu-credits" class="text-white">0</span></span>
+                        <span id="menu-stats" class="text-[10px] text-white/40">HI: 0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Central Action Menu -->
+        <div class="flex gap-3">
+            <button id="open-deployment-btn" class="hud-btn" title="Missions" style="background: rgba(6, 249, 249, 0.2); border-color: #0ff; color: #fff;">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+            </button>
+            <button id="open-loadout-btn" class="hud-btn" title="Ship Designer">
+                <span class="material-symbols-outlined">settings_suggest</span>
+            </button>
+            <button id="open-leaderboard-btn" class="hud-btn" title="Top Pilots">
+                <span class="material-symbols-outlined">military_tech</span>
+            </button>
+            <button id="open-profile-btn" class="hud-btn" title="Pilot Data">
+                <span class="material-symbols-outlined">person</span>
+            </button>
+            <button id="open-market-btn" class="hud-btn" title="Market">
+                <span class="material-symbols-outlined">shopping_cart</span>
+            </button>
+            <button id="open-factions-btn" class="hud-btn" title="Diplomacy">
+                <span class="material-symbols-outlined">account_balance</span>
+            </button>
+            <button id="open-codex-btn" class="hud-btn" title="Archives">
+                <span class="material-symbols-outlined">auto_stories</span>
+            </button>
+            <button id="open-logs-btn" class="hud-btn" title="Pilot Logs">
+                <span class="material-symbols-outlined">history_edu</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Deployment Hub Modal -->
+    <div id="deployment-modal" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,10,10,0.92); z-index:150; align-items:center; justify-content:center; padding:40px; pointer-events:auto; backdrop-filter: blur(10px);">
+        <div class="w-full max-w-4xl glass-panel overflow-hidden border-t-2 border-primary shadow-[0_0_80px_rgba(6,249,249,0.15)]">
+            <div class="sci-fi-header flex justify-between items-center bg-black/40">
+                <div>
+                    <h3 class="text-sm font-bold text-white tracking-[0.2em] uppercase">Tactical Deployment Hub</h3>
+                    <div class="flex gap-2 mt-1">
+                        <span class="size-1 rounded-full bg-primary animate-pulse"></span>
+                        <span class="text-[9px] text-primary/60 uppercase">Ready for Neural Sync</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <!-- Mode Selection -->
+                    <div class="flex gap-1 p-1 bg-black/60 rounded-full border border-white/10">
+                        <button class="mode-tab active" data-mode="missions" style="padding:6px 16px; font-size:10px; font-weight:bold; border-radius:999px; transition:0.2s;">MISSIONS</button>
+                        <button class="mode-tab" data-mode="team" style="padding:6px 16px; font-size:10px; font-weight:bold; border-radius:999px; transition:0.2s;">TEAM</button>
+                        <button class="mode-tab" data-mode="pvp" style="padding:6px 16px; font-size:10px; font-weight:bold; border-radius:999px; transition:0.2s;">PVP</button>
+                    </div>
+                    <button id="close-deployment-btn" class="toggle-btn" style="border-radius:9999px; width:36px; height:36px; padding:0; display:flex; align-items:center; justify-content:center; border-color: rgba(255,0,0,0.3); color: #f55;">×</button>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <div class="flex flex-wrap gap-2 mb-8 border-b border-white/5 pb-4">
+                    <button class="sector-tab active" data-sector="frontier">Frontier</button>
+                    <button class="sector-tab" data-sector="deep-space">Deep Space</button>
+                    <button class="sector-tab" data-sector="void">Void</button>
+                    <button class="sector-tab" data-sector="experimental">Experimental</button>
+                    <button class="sector-tab" data-sector="black-ops">Black Ops</button>
+                    <button class="sector-tab" data-sector="ancient-ruins">Ancient</button>
+                    <button class="sector-tab" data-sector="dogfight">Arena</button>
+                </div>
+                <div id="level-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[450px] overflow-y-auto pr-4 scrollbar-hide"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area: Simplified for world immersion -->
+    <div class="relative z-10 flex-1 flex items-stretch px-10 pb-10 gap-8 overflow-hidden pointer-events-none">
+        <div class="w-80 flex flex-col justify-end pointer-events-auto gap-4">
+             <!-- Political Standings Section -->
+             <div class="glass-panel p-4 border-l-4 border-primary/40 rounded text-[10px] font-mono">
+                <div class="text-primary/60 uppercase mb-2 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[12px]">public</span> 
+                    Political Standings
+                </div>
+                <div id="hangar-political-list" class="space-y-2 opacity-80">
+                    <!-- Standings injected here -->
+                    <div class="flex justify-between items-center text-[9px]">
+                        <span class="text-white/40">CALIBRATING DIPLOMATIC FEED...</span>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Minimal System Diagnostic -->
+             <div class="glass-panel p-4 border-l-4 border-yellow-500/40 rounded text-[10px] font-mono mb-4">
+                <div class="text-yellow-500/60 uppercase mb-2 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[12px]">account_balance_wallet</span> 
+                    Ledger Summary
+                </div>
+                <div id="accountant-msg" class="text-white/80 leading-snug italic">Synchronizing with Coalition network...</div>
+            </div>
+
+            <!-- Mission Briefing Panel -->
+            <div id="briefing-panel" class="glass-panel p-4 border-l-4 border-blue-500/40 rounded text-[10px] font-mono" style="display:none;">
+                <div class="text-blue-500/60 uppercase mb-2 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[12px]">assignment</span> 
+                    Tactical Briefing
+                </div>
+                <div id="briefing-msg" class="text-white/80 leading-snug">STANDBY FOR MISSION INTEL...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Footer Stats -->
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; width:100%; opacity:0.5; padding:12px 40px; background:linear-gradient(to top, black, transparent);">
+        <div style="display:flex; gap:24px; font-size:10px; color:#888; font-family:monospace;">
+            <span>SYS_ID: 884-XJ</span>
+            <span>OS_VER: 4.5.1</span>
+            <a href="system-manual.md" style="color: #4ade80; text-decoration: none; border-bottom: 1px solid #4ade80;">PILOT_MANUAL</a>
+            <a href="compliance.html" style="color: #0ff; text-decoration: none; border-bottom: 1px solid #0ff;">REGULATORY_HUB</a>
+        </div>
+        <div class="text-[9px] text-primary/40 uppercase font-mono tracking-widest">United Terran Coalition Secure Link // Encrypted</div>
+    </div>
+</div>

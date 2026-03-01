@@ -1,0 +1,79 @@
+<div id="game-over" class="flex items-center justify-center p-4">
+    <a href="index.html" class="back-link" style="position:absolute; top:12px; left:12px; z-index:130; color:#0ff; text-decoration:none; border:1px solid rgba(6,249,249,0.15); padding:8px 12px; border-radius:6px; font-size:12px; font-weight:700; background:rgba(0,0,0,0.6);">← RETURN TO TERMINAL</a>
+    <div class="relative flex w-full h-full max-w-[900px] max-h-[500px] shadow-2xl overflow-hidden bg-[#0f2323] border-4 border-primary/20 rounded-lg">
+        <div class="absolute inset-0 pointer-events-none bg-grid-pattern bg-[size:24px_24px] opacity-20 z-0"></div>
+        <div class="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] z-[1] bg-[length:100%_4px,6px_100%] opacity-20"></div>
+        
+        <div class="relative z-10 flex w-full flex-col md:flex-row">
+            <!-- LEFT PANEL -->
+            <div class="flex flex-col w-full md:w-5/12 p-5 border-r border-primary/20 bg-[#0f2323]/90 backdrop-blur-sm">
+                <div class="mb-4 border-l-4 border-red-500 pl-3 py-1 bg-gradient-to-r from-red-500/10 to-transparent">
+                    <div class="flex items-center gap-2 text-red-500 mb-1">
+                        <span class="material-symbols-outlined text-lg animate-pulse">warning</span>
+                        <p class="text-[10px] font-bold tracking-[0.2em] uppercase">Critical Error</p>
+                    </div>
+                    <h1 class="text-white text-3xl font-bold leading-none tracking-tight">SYSTEM FAILURE</h1>
+                </div>
+                
+                <div class="flex-1 relative w-full bg-[#081515] border border-primary/30 rounded overflow-hidden mb-4">
+                    <div class="w-full h-full bg-center bg-no-repeat bg-contain opacity-80" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC3Y1AyVv_ihEie-lDisQRE8u10fleRp_zfa53LQ2fLj2_7Lfq_7RnWBzZwIDJu1EBOHR3VbMGEEnC_I3aIve46ryPOxv4Sqz4qE-L0LChoBVhMRJAA9PGe4MuH2OzOOtP3pWynYc4Thle4PJXp64Aw302d0Buz_bbtp7SbrCP16VINCzkl3UiLkjf5yJktztftEaszs-eUqX_iqYKxudBtjKk4V-qtkeAouZUSTOH6P3sIvmFA9jQx2qQko3hVfGtDKXwt3O5NN6FG'); filter: grayscale(100%) sepia(100%) hue-rotate(130deg) saturate(300%) contrast(1.2);"></div>
+                    <div class="absolute bottom-3 left-0 w-full flex justify-center">
+                        <span class="px-2 py-0.5 bg-red-500/20 border border-red-500 text-red-500 text-[10px] font-mono tracking-widest uppercase rounded">Hull Critical</span>
+                    </div>
+                </div>
+
+                <div id="pilot-profile-gameover" class="flex items-center gap-3 bg-primary/5 p-2 rounded border border-primary/10">
+                    <div class="h-10 w-10 rounded bg-center bg-cover border border-primary/30"></div>
+                    <div class="flex flex-col">
+                        <p class="text-primary/60 text-[10px] font-bold tracking-widest uppercase leading-tight">Squadron Leader</p>
+                        <p id="pilot-name-gameover" class="text-white text-lg font-bold leading-none tracking-wide">VIBER</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="flex flex-col w-full md:w-7/12 p-6 bg-[#0f2323]/80">
+                <div class="flex gap-3 mb-6">
+                    <div class="flex-1 relative overflow-hidden bg-[#152e2e] border border-primary/50 rounded p-4 flex flex-col justify-center shadow-[0_0_15px_-5px_#06f9f9]">
+                        <p class="text-primary text-[10px] font-medium tracking-wider mb-1 uppercase">Mission Score</p>
+                        <p id="final-score" class="text-white text-3xl font-bold leading-none tracking-tighter">0</p>
+                    </div>
+                    <div class="flex-1 relative bg-[#152e2e] border border-primary/20 rounded p-4 flex flex-col justify-center">
+                        <p class="text-[#8ecccc] text-[10px] font-medium tracking-wider mb-1 uppercase">Credits Secured</p>
+                        <p id="earned-credits" class="text-primary text-2xl font-bold leading-none tracking-tighter">+0</p>
+                    </div>
+                </div>
+
+                <div class="flex-1 mb-6">
+                    <div class="flex items-center gap-2 mb-3 border-b border-white/10 pb-1">
+                        <span class="material-symbols-outlined text-sm text-primary">data_usage</span>
+                        <h3 class="text-[10px] uppercase tracking-[0.2em] text-white/50 font-bold">Tactical Analysis</h3>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center py-1">
+                            <p class="text-[#8ecccc] text-sm">Enemies Neutralized</p>
+                            <p id="enemies-killed" class="text-white text-sm font-mono">0</p>
+                        </div>
+                        <div class="flex justify-between items-center py-1">
+                            <p class="text-[#8ecccc] text-sm">Session Duration</p>
+                            <p id="session-duration" class="text-white text-sm font-mono">0:00</p>
+                        </div>
+                        <div class="flex justify-between items-center py-1">
+                            <p class="text-[#8ecccc] text-sm">Shots Fired</p>
+                            <p id="shots-fired" class="text-white text-sm font-mono">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="restart-btn" class="relative w-full group overflow-hidden bg-primary hover:bg-[#befefe] transition-all duration-200 text-background-dark font-bold text-lg rounded py-4 px-6 flex items-center justify-between shadow-[0_0_20px_-5px_#06f9f9] pointer-events-auto">
+                    <span class="flex items-center gap-2 z-10">
+                        <span class="material-symbols-outlined">flight_land</span>
+                        <span class="tracking-wider uppercase text-sm">Return to Hangar</span>
+                    </span>
+                    <span class="material-symbols-outlined z-10 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    <div class="absolute inset-0 w-full h-full bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.2)_50%,transparent_75%,transparent_100%)] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
