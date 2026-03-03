@@ -79,8 +79,10 @@ export function bindClickHandlers(config, context = null) {
  * @param {Function} handler - Event handler
  */
 export function bindDelegated(parentId, selector, eventType, handler) {
-    const parent = document.getElementById(parentId);
-    if (!parent) {
+    const parent = (typeof parentId === 'string')
+        ? document.getElementById(parentId)
+        : parentId;
+    if (!parent || typeof parent.addEventListener !== 'function') {
         console.warn(`bindDelegated: Parent element "${parentId}" not found`);
         return null;
     }

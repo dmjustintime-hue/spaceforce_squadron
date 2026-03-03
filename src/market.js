@@ -163,6 +163,14 @@ export class MarketManager {
     async loadInventory() {
         if (!this.inventoryContainer) return;
 
+        const equipped = await db.getEquipped();
+        const equippedIds = new Set(
+            Object.values(equipped || {})
+                .filter(Boolean)
+                .map(e => e?.id)
+                .filter(Boolean)
+        );
+
         const inventory = await db.getInventory();
         this.inventoryContainer.innerHTML = '';
 
@@ -172,6 +180,9 @@ export class MarketManager {
         }
 
         inventory.forEach(item => {
+            const wrapper = document.createElement('div');
+            wrapper.style.position = 'relative';
+
             const card = createFlipCard(item.item_data, {
                 actionText: 'LIST FOR SALE',
                 actionClass: 'sell-item-btn',
@@ -190,7 +201,17 @@ export class MarketManager {
             // Apply standard compact sizing for inventory rows
             card.style.height = '260px';
             card.style.minWidth = '180px';
-            this.inventoryContainer.appendChild(card);
+
+            wrapper.appendChild(card);
+            if (item?.id && equippedIds.has(item.id)) {
+                const badge = document.createElement('div');
+                badge.innerText = 'EQUIPPED';
+                badge.style.cssText = 'position:absolute; left:10px; top:10px; font-size:9px; padding:3px 8px; border-radius:3px; border:1px solid rgba(6,249,249,0.6); color:#0ff; background:rgba(0,255,255,0.08); font-family:Orbitron; letter-spacing:1px;';
+                badge.style.pointerEvents = 'none';
+                wrapper.appendChild(badge);
+            }
+
+            this.inventoryContainer.appendChild(wrapper);
         });
     }
 }

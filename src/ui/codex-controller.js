@@ -12,6 +12,10 @@ export class CodexController extends BaseModalController {
     constructor() {
         super('codex-modal');
     }
+
+    init() {
+        this.load();
+    }
     async load() {
         // Load codex data and render grids
         await this.loadCodexSections();

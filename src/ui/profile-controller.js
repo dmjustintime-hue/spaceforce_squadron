@@ -34,6 +34,14 @@ export class ProfileController extends BaseModalController {
 
             const account = await db.getAccount();
             updateElement('pilot-credits-modal', account.balance, { format: (val) => val.toLocaleString() });
+
+            const equipped = await db.getEquipped();
+            const equippedIds = new Set(
+                Object.values(equipped || {})
+                    .filter(Boolean)
+                    .map(e => e?.id)
+                    .filter(Boolean)
+            );
             
             const inventory = await db.getInventory();
             const invList = document.getElementById('pilot-inventory-list');
@@ -45,6 +53,7 @@ export class ProfileController extends BaseModalController {
                     inventory.forEach(item => {
                         const div = document.createElement('div');
                         div.classList.add('card-base', 'card-hover');
+                        div.style.position = 'relative';
                         div.innerHTML = `
                             <div style="display:flex; align-items:center; gap:8px;">
                                 <div style="font-size:20px;">${item.item_data?.icon || '📦'}</div>
@@ -54,6 +63,14 @@ export class ProfileController extends BaseModalController {
                                 </div>
                             </div>
                         `;
+
+                        if (item?.id && equippedIds.has(item.id)) {
+                            const badge = document.createElement('div');
+                            badge.innerText = 'EQUIPPED';
+                            badge.style.cssText = 'position:absolute; right:10px; top:10px; font-size:9px; padding:2px 6px; border-radius:3px; border:1px solid rgba(6,249,249,0.35); color:#0ff; background:rgba(0,255,255,0.08); font-family:Orbitron; letter-spacing:1px;';
+                            badge.style.pointerEvents = 'none';
+                            div.appendChild(badge);
+                        }
                         invList.appendChild(div);
                     });
                 }

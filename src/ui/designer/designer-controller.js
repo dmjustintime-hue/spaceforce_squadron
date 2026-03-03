@@ -22,6 +22,7 @@ export class DesignerController extends BaseModalController {
         this.camera = null;
         this.renderer = null;
         this.shipMesh = null;
+        this.moduleVisuals = null;
         this.loader = new GLTFLoader();
         this.currentSlot = null;
         this.tempEquipped = {};
@@ -32,9 +33,11 @@ export class DesignerController extends BaseModalController {
 
     async load() {
         this.tempEquipped = { ...store.getState().equipped };
+        this.mountPages();
         this.initPreview();
         this.setupNavigation();
         this.setupOverrideToggle();
+        this.setupPageButtons();
         
         // Populate static page content if needed
         this.renderSlots();
@@ -55,6 +58,38 @@ export class DesignerController extends BaseModalController {
             if (container) container.innerHTML = '';
             this.renderer = null;
         }
+    }
+
+    mountPages() {
+        const host = document.getElementById('designer-pages-host');
+        if (!host) return;
+
+        const pageIds = ['dashboard', 'slots', 'inventory', 'market', 'config'];
+        pageIds.forEach(pid => {
+            const pageEl = document.getElementById(`designer-page-${pid}`);
+            if (!pageEl) return;
+            if (pageEl.parentElement !== host) host.appendChild(pageEl);
+        });
+    }
+
+    setupPageButtons() {
+        const backInv = document.getElementById('back-to-slots-from-inv');
+        if (backInv) backInv.onclick = () => this.switchPage('slots');
+
+        const backMarket = document.getElementById('back-to-slots-from-market');
+        if (backMarket) backMarket.onclick = () => this.switchPage('slots');
+
+        const revertBtn = document.getElementById('revert-designer-btn');
+        if (revertBtn) revertBtn.onclick = async () => {
+            this.tempEquipped = { ...store.getState().equipped };
+            this.currentSlot = null;
+            const hint = document.getElementById('active-slot-hint');
+            if (hint) hint.innerText = 'SLOT: DASHBOARD';
+            this.renderSlots();
+            await this.updateShipPreview();
+            this.updatePreviewStats();
+            this.switchPage('dashboard');
+        };
     }
 
     initPreview() {
@@ -160,6 +195,10 @@ export class DesignerController extends BaseModalController {
             const equippedItem = this.tempEquipped[slotId];
             const content = slot.querySelector('.slot-content');
             const imageEl = slot.querySelector('.slot-image');
+
+            // Remove existing equipped badge
+            const oldBadge = slot.querySelector('[data-equipped-badge="true"]');
+            if (oldBadge) oldBadge.remove();
             
             if (equippedItem) {
                 content.innerText = equippedItem.item_data.name.toUpperCase();
@@ -169,6 +208,12 @@ export class DesignerController extends BaseModalController {
                     imageEl.style.display = 'block';
                     imageEl.style.backgroundImage = `url(${equippedItem.item_data.imagePath})`;
                 }
+
+                const badge = document.createElement('div');
+                badge.setAttribute('data-equipped-badge', 'true');
+                badge.innerText = 'EQUIPPED';
+                badge.style.cssText = 'position:absolute; left:10px; top:10px; font-size:8px; letter-spacing:1px; padding:2px 6px; border:1px solid rgba(6,249,249,0.6); color:#0ff; background:rgba(0,255,255,0.08); text-transform:uppercase; font-family:Orbitron;';
+                slot.appendChild(badge);
             } else {
                 content.innerText = 'EMPTY';
                 content.style.color = '#555';
@@ -209,6 +254,8 @@ export class DesignerController extends BaseModalController {
             wrapper.style.position = 'relative';
             wrapper.style.marginBottom = '15px';
 
+            const isEquipped = !!Object.values(this.tempEquipped || {}).find(e => e?.id && item?.id && e.id === item.id);
+
             const card = createFlipCard(item.item_data, {
                 actionText: 'INSTALL',
                 imageUtil: createOptimizedImage,
@@ -233,6 +280,14 @@ export class DesignerController extends BaseModalController {
             card.style.height = '240px';
             card.style.pointerEvents = 'auto';
             wrapper.appendChild(card);
+
+            if (isEquipped) {
+                const eq = document.createElement('div');
+                eq.innerText = 'EQUIPPED';
+                eq.style.cssText = 'position:absolute; left:10px; top:10px; font-size:9px; padding:3px 8px; border-radius:3px; border:1px solid rgba(6,249,249,0.6); color:#0ff; background:rgba(0,255,255,0.08); font-family:Orbitron; letter-spacing:1px;';
+                eq.style.pointerEvents = 'none';
+                wrapper.appendChild(eq);
+            }
 
             // Upgrade badge
             const badge = document.createElement('div');
@@ -360,6 +415,18 @@ export class DesignerController extends BaseModalController {
                             const success = await db.purchaseListing(l.id);
                             if (success) {
                                 await this.refreshData();
+
+                                // QoL: buy + install when a slot is selected and the item fits it
+                                if (this.currentSlot && this.isItemValidForSlot(l.item_data, this.currentSlot)) {
+                                    const inv = store.getState().inventory || [];
+                                    const acquired = inv.find(i => i.item_data?.id === l.item_data?.id) || { item_data: l.item_data };
+                                    this.tempEquipped[this.currentSlot] = acquired;
+                                    this.renderSlots();
+                                    this.updateShipPreview();
+                                    this.updatePreviewStats();
+                                    toastSafe(`Acquired + installed ${l.item_data?.name || 'item'}`, 'success');
+                                }
+
                                 this.renderMarket();
                             }
                         } catch (e) { alert(e.message); }
@@ -374,6 +441,15 @@ export class DesignerController extends BaseModalController {
                 badge.innerHTML = makeUpgradeBadge(fakeLevel);
                 badge.style.pointerEvents = 'none';
                 wrapper.appendChild(badge);
+
+                const isEquipped = !!Object.values(this.tempEquipped || {}).find(e => e?.item_data?.id && l?.item_data?.id && e.item_data.id === l.item_data.id);
+                if (isEquipped) {
+                    const eq = document.createElement('div');
+                    eq.innerText = 'EQUIPPED';
+                    eq.style.cssText = 'position:absolute; left:10px; top:10px; font-size:9px; padding:3px 8px; border-radius:3px; border:1px solid rgba(6,249,249,0.6); color:#0ff; background:rgba(0,255,255,0.08); font-family:Orbitron; letter-spacing:1px;';
+                    eq.style.pointerEvents = 'none';
+                    wrapper.appendChild(eq);
+                }
 
                 // Quick Inspect / Preview buttons under card
                 const ctrl = document.createElement('div');
@@ -458,7 +534,8 @@ export class DesignerController extends BaseModalController {
         this.scene.add(this.shipMesh);
 
         const hullItem = this.tempEquipped.hull;
-        const hullType = hullItem?.item_data?.shipConfig?.type || 'interceptor';
+        const hullCfg = hullItem?.item_data?.shipConfig;
+        const hullType = hullCfg?.type || 'interceptor';
         
         try {
             // Use shared loader to normalize, tint and scale the model consistently
@@ -485,10 +562,57 @@ export class DesignerController extends BaseModalController {
             });
 
             this.shipMesh.add(model);
+            this.addModuleVisuals(tint, hullCfg);
             document.getElementById('preview-ship-name').innerText = `${hullType.toUpperCase()} CLASS`;
         } catch (e) {
             console.error("Preview failed", e);
         }
+    }
+
+    addModuleVisuals(tint = 0x00ffff, hullCfg = null) {
+        if (this.moduleVisuals) {
+            this.shipMesh.remove(this.moduleVisuals);
+            this.moduleVisuals = null;
+        }
+
+        const g = new THREE.Group();
+
+        const mat = new THREE.MeshBasicMaterial({
+            color: tint,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.85,
+            blending: THREE.AdditiveBlending
+        });
+
+        const slotToDefaults = {
+            core: { geo: new THREE.OctahedronGeometry(1.0, 0), pos: [0, 0.6, -0.4], rot: [0, 0, 0], scale: [1.0, 1.0, 1.0] },
+            engine: { geo: new THREE.CylinderGeometry(0.35, 0.5, 1.6, 12), pos: [0, -0.2, 1.2], rot: [Math.PI / 2, 0, 0], scale: [1.0, 1.0, 1.0] },
+            shields: { geo: new THREE.SphereGeometry(1.4, 10, 10), pos: [0, 0.2, 0.0], rot: [0, 0, 0], scale: [1.0, 0.65, 1.1] },
+            tactical: { geo: new THREE.BoxGeometry(1.6, 0.4, 0.9), pos: [0, 0.6, 0.7], rot: [0, 0, 0], scale: [1.0, 1.0, 1.0] },
+            cockpit: { geo: new THREE.ConeGeometry(0.6, 1.2, 10), pos: [0, 0.75, -1.2], rot: [0, 0, Math.PI], scale: [1.0, 1.0, 1.0] },
+            ammo: { geo: new THREE.BoxGeometry(0.8, 0.8, 0.8), pos: [-0.9, -0.2, 0.0], rot: [0, 0, 0], scale: [1.0, 1.0, 1.0] },
+            sub1: { geo: new THREE.BoxGeometry(0.6, 0.6, 0.6), pos: [1.0, -0.2, 0.2], rot: [0, 0, 0], scale: [1.0, 1.0, 1.0] },
+            sub2: { geo: new THREE.BoxGeometry(0.6, 0.6, 0.6), pos: [1.0, -0.2, -0.4], rot: [0, 0, 0], scale: [1.0, 1.0, 1.0] }
+        };
+
+        const attachmentPoints = hullCfg?.attachmentPoints || null;
+
+        Object.entries(slotToDefaults).forEach(([slotId, cfg]) => {
+            const equipped = this.tempEquipped?.[slotId];
+            if (!equipped) return;
+
+            const mesh = new THREE.Mesh(cfg.geo, mat);
+
+            const ap = attachmentPoints && attachmentPoints[slotId] ? attachmentPoints[slotId] : cfg;
+            if (ap.pos) mesh.position.set(ap.pos[0], ap.pos[1], ap.pos[2]);
+            if (ap.rot) mesh.rotation.set(ap.rot[0], ap.rot[1], ap.rot[2]);
+            if (ap.scale) mesh.scale.set(ap.scale[0], ap.scale[1], ap.scale[2]);
+            g.add(mesh);
+        });
+
+        this.moduleVisuals = g;
+        this.shipMesh.add(g);
     }
 
     updatePreviewStats() {

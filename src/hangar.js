@@ -3,6 +3,7 @@ import { db } from './database.js';
 import { AccountantAgent } from './accounting.js';
 import { levels } from './data/levels.js';
 import { bindDelegated } from './ui/element-binder.js';
+import { toggleModal } from './ui/ui-utils.js';
 
 export class HangarManager {
     constructor(game) {

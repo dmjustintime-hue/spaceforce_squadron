@@ -9,6 +9,8 @@ export class Player {
         this.mesh = new THREE.Group();
         // model loading handled via shared loadAndPrepare utility when needed
         this._scratchEuler = new THREE.Euler();
+        this.moduleVisuals = null;
+        this.lastEquippedSig = '';
         this.scene.add(this.mesh);
 
         // Create initial ship using GLTF model (s.gltf)
@@ -63,6 +65,7 @@ export class Player {
         
         // Find hull
         const equippedHull = equippedList.find(item => item.item_data?.category === 'Ship Hull');
+        const hullCfg = equippedHull?.item_data?.shipConfig || { type: 'interceptor' };
         if (equippedHull && equippedHull.item_data?.shipConfig) {
             this.setShipModel(equippedHull.item_data.shipConfig);
             const type = equippedHull.item_data.shipConfig.type;
@@ -125,6 +128,8 @@ export class Player {
         
         this.speed = this.baseSpeed * this.loadoutBonuses.speedMultiplier;
         this.shootCooldown = this.baseShootCooldown / this.loadoutBonuses.fireRateMultiplier;
+
+        this.addModuleVisuals(equippedList, hullCfg);
     }
     
     getMaxHealth() {
@@ -256,6 +261,83 @@ export class Player {
         if (type === 'bomber') this.createBomberShip();
         else if (type === 'scout') this.createScoutShip();
         else this.createDefaultShip();
+    }
+
+    clearModuleVisuals() {
+        if (!this.moduleVisuals) return;
+        this.mesh.remove(this.moduleVisuals);
+        this.moduleVisuals.traverse?.(c => {
+            if (c.isMesh) {
+                if (c.geometry) c.geometry.dispose();
+                if (c.material) c.material.dispose();
+            }
+        });
+        this.moduleVisuals = null;
+    }
+
+    addModuleVisuals(equippedList, hullCfg = null) {
+        const hullType = hullCfg?.type || this.currentShipType || 'interceptor';
+
+        // Signature to avoid thrashing every frame / call
+        const sig = equippedList
+            .map(i => `${i?.item_data?.id || i?.item_data?.name || ''}`)
+            .sort()
+            .join('|') + `|${hullType}`;
+        if (sig === this.lastEquippedSig && this.moduleVisuals) return;
+        this.lastEquippedSig = sig;
+
+        this.clearModuleVisuals();
+
+        const tintMap = { bomber: 0xff5533, scout: 0x33ddff, interceptor: 0x00ffff };
+        const tint = tintMap[hullType] || tintMap.interceptor;
+
+        const g = new THREE.Group();
+        const mat = new THREE.MeshBasicMaterial({
+            color: tint,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.75,
+            blending: THREE.AdditiveBlending
+        });
+
+        const slotToDefaults = {
+            core: { geo: new THREE.OctahedronGeometry(0.8, 0), pos: [0, 0.6, -0.4], rot: [0, 0, 0], scale: [1, 1, 1] },
+            engine: { geo: new THREE.CylinderGeometry(0.28, 0.4, 1.3, 10), pos: [0, -0.2, 1.2], rot: [Math.PI / 2, 0, 0], scale: [1, 1, 1] },
+            shields: { geo: new THREE.SphereGeometry(1.2, 10, 10), pos: [0, 0.2, 0.0], rot: [0, 0, 0], scale: [1.0, 0.65, 1.1] },
+            tactical: { geo: new THREE.BoxGeometry(1.4, 0.35, 0.8), pos: [0, 0.6, 0.7], rot: [0, 0, 0], scale: [1, 1, 1] },
+            cockpit: { geo: new THREE.ConeGeometry(0.5, 1.0, 10), pos: [0, 0.75, -1.2], rot: [0, 0, Math.PI], scale: [1, 1, 1] },
+            ammo: { geo: new THREE.BoxGeometry(0.65, 0.65, 0.65), pos: [-0.9, -0.2, 0.0], rot: [0, 0, 0], scale: [1, 1, 1] },
+            sub1: { geo: new THREE.BoxGeometry(0.55, 0.55, 0.55), pos: [1.0, -0.2, 0.2], rot: [0, 0, 0], scale: [1, 1, 1] },
+            sub2: { geo: new THREE.BoxGeometry(0.55, 0.55, 0.55), pos: [1.0, -0.2, -0.4], rot: [0, 0, 0], scale: [1, 1, 1] }
+        };
+
+        const slotToEquipped = {
+            core: equippedList.find(i => i.item_data?.slot === 'Core System') || null,
+            engine: equippedList.find(i => i.item_data?.slot === 'Engine System') || null,
+            shields: equippedList.find(i => i.item_data?.slot === 'Shield Generator') || null,
+            tactical: equippedList.find(i => i.item_data?.slot === 'Tactical Suite') || null,
+            cockpit: equippedList.find(i => i.item_data?.slot === 'Avionics') || null,
+            ammo: equippedList.find(i => i.item_data?.slot === 'Ammo Type') || null,
+            sub1: equippedList.find(i => i.item_data?.slot === 'Subsystem') || null,
+            sub2: equippedList.filter(i => i.item_data?.slot === 'Subsystem')[1] || null
+        };
+
+        const attachmentPoints = hullCfg?.attachmentPoints || null;
+
+        for (const [slotId, cfg] of Object.entries(slotToDefaults)) {
+            const equipped = slotToEquipped[slotId];
+            if (!equipped) continue;
+
+            const ap = attachmentPoints && attachmentPoints[slotId] ? attachmentPoints[slotId] : cfg;
+            const mesh = new THREE.Mesh(cfg.geo, mat);
+            if (ap.pos) mesh.position.set(ap.pos[0], ap.pos[1], ap.pos[2]);
+            if (ap.rot) mesh.rotation.set(ap.rot[0], ap.rot[1], ap.rot[2]);
+            if (ap.scale) mesh.scale.set(ap.scale[0], ap.scale[1], ap.scale[2]);
+            g.add(mesh);
+        }
+
+        this.moduleVisuals = g;
+        this.mesh.add(g);
     }
 
     createDefaultShip() {

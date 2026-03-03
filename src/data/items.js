@@ -36,7 +36,19 @@ export const militarySystems = [
         effect: "Balanced +30% Hull Integrity, Sleek Profile",
         imagePath: "assets/images/aliens/asset_alien_vanguard.png",
         specs: { manufacturer: "SpaceForce R&D", power: "Passive", mass: "1,500 kg", reliability: "99.9% MTBF" },
-        shipConfig: { type: 'interceptor' },
+        shipConfig: {
+            type: 'interceptor',
+            attachmentPoints: {
+                core: { pos: [0, 0.55, -0.35], rot: [0, 0, 0], scale: [1, 1, 1] },
+                engine: { pos: [0, -0.25, 1.25], rot: [1.5707963267948966, 0, 0], scale: [1, 1, 1] },
+                shields: { pos: [0, 0.15, 0.05], rot: [0, 0, 0], scale: [1.05, 0.6, 1.1] },
+                tactical: { pos: [0, 0.55, 0.75], rot: [0, 0, 0], scale: [1, 1, 1] },
+                cockpit: { pos: [0, 0.8, -1.15], rot: [0, 0, 3.141592653589793], scale: [1, 1, 1] },
+                ammo: { pos: [-0.9, -0.2, 0.0], rot: [0, 0, 0], scale: [1, 1, 1] },
+                sub1: { pos: [1.0, -0.2, 0.25], rot: [0, 0, 0], scale: [1, 1, 1] },
+                sub2: { pos: [1.0, -0.2, -0.35], rot: [0, 0, 0], scale: [1, 1, 1] }
+            }
+        },
         gamification: { bountyMultiplier: 1.1, marketMultiplier: 1.0, spawnModifier: -0.02 }
     },
     {
@@ -251,7 +263,19 @@ export const militarySystems = [
         effect: "Unlocks Bomber Class (High Armor, Low Speed)",
         imagePath: "assets/images/gallery/orbital warfare.jpg",
         specs: { manufacturer: "Ironworks Inc", power: "Passive", mass: "4,500 kg", reliability: "99.9% MTBF" },
-        shipConfig: { type: 'bomber' }
+        shipConfig: {
+            type: 'bomber',
+            attachmentPoints: {
+                core: { pos: [0, 0.65, -0.2], rot: [0, 0, 0], scale: [1.25, 1.25, 1.25] },
+                engine: { pos: [0, -0.35, 1.55], rot: [1.5707963267948966, 0, 0], scale: [1.2, 1.2, 1.2] },
+                shields: { pos: [0, 0.2, 0.2], rot: [0, 0, 0], scale: [1.25, 0.75, 1.35] },
+                tactical: { pos: [0, 0.7, 1.05], rot: [0, 0, 0], scale: [1.2, 1.1, 1.2] },
+                cockpit: { pos: [0, 0.85, -1.25], rot: [0, 0, 3.141592653589793], scale: [1.15, 1.0, 1.15] },
+                ammo: { pos: [-1.1, -0.3, 0.15], rot: [0, 0, 0], scale: [1.15, 1.15, 1.15] },
+                sub1: { pos: [1.2, -0.25, 0.5], rot: [0, 0, 0], scale: [1.2, 1.2, 1.2] },
+                sub2: { pos: [1.2, -0.25, -0.25], rot: [0, 0, 0], scale: [1.2, 1.2, 1.2] }
+            }
+        }
     },
     {
         id: "hull_spectre",
@@ -265,7 +289,19 @@ export const militarySystems = [
         effect: "Unlocks Scout Class (High Speed, Low Armor)",
         imagePath: "assets/images/gallery/ghosts.jpg",
         specs: { manufacturer: "Void Works", power: "Passive", mass: "800 kg", reliability: "98.5% MTBF" },
-        shipConfig: { type: 'scout' }
+        shipConfig: {
+            type: 'scout',
+            attachmentPoints: {
+                core: { pos: [0, 0.45, -0.45], rot: [0, 0, 0], scale: [0.9, 0.9, 0.9] },
+                engine: { pos: [0, -0.15, 1.05], rot: [1.5707963267948966, 0, 0], scale: [0.9, 0.9, 0.9] },
+                shields: { pos: [0, 0.1, 0.0], rot: [0, 0, 0], scale: [0.95, 0.55, 1.0] },
+                tactical: { pos: [0, 0.5, 0.6], rot: [0, 0, 0], scale: [0.9, 0.9, 0.9] },
+                cockpit: { pos: [0, 0.7, -1.0], rot: [0, 0, 3.141592653589793], scale: [0.9, 0.9, 0.9] },
+                ammo: { pos: [-0.75, -0.1, 0.0], rot: [0, 0, 0], scale: [0.85, 0.85, 0.85] },
+                sub1: { pos: [0.85, -0.1, 0.2], rot: [0, 0, 0], scale: [0.85, 0.85, 0.85] },
+                sub2: { pos: [0.85, -0.1, -0.3], rot: [0, 0, 0], scale: [0.85, 0.85, 0.85] }
+            }
+        }
     },
     {
         id: "hull_vanguard",
@@ -279,7 +315,19 @@ export const militarySystems = [
         effect: "Unlocks Prototype Model (Balanced Stats)",
         imagePath: "assets/images/gallery/spaceforce sharks.jpg",
         specs: { manufacturer: "SpaceForce R&D", power: "Passive", mass: "1,200 kg", reliability: "99.0% MTBF" },
-        shipConfig: { type: 'interceptor' } 
+        shipConfig: {
+            type: 'interceptor',
+            attachmentPoints: {
+                core: { pos: [0, 0.55, -0.35], rot: [0, 0, 0], scale: [1, 1, 1] },
+                engine: { pos: [0, -0.25, 1.25], rot: [1.5707963267948966, 0, 0], scale: [1, 1, 1] },
+                shields: { pos: [0, 0.15, 0.05], rot: [0, 0, 0], scale: [1.05, 0.6, 1.1] },
+                tactical: { pos: [0, 0.55, 0.75], rot: [0, 0, 0], scale: [1, 1, 1] },
+                cockpit: { pos: [0, 0.8, -1.15], rot: [0, 0, 3.141592653589793], scale: [1, 1, 1] },
+                ammo: { pos: [-0.9, -0.2, 0.0], rot: [0, 0, 0], scale: [1, 1, 1] },
+                sub1: { pos: [1.0, -0.2, 0.25], rot: [0, 0, 0], scale: [1, 1, 1] },
+                sub2: { pos: [1.0, -0.2, -0.35], rot: [0, 0, 0], scale: [1, 1, 1] }
+            }
+        } 
     },
 
     // --- ADDITIONAL SYSTEMS ---

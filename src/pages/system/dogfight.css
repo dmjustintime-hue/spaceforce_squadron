@@ -1,0 +1,20 @@
+﻿body{margin:0;overflow:hidden;background-color:#000;font-family:'Space Grotesk',sans-serif}
+.scanlines{background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,0) 50%,rgba(0,0,0,0.2) 50%,rgba(0,0,0,0.2));background-size:100% 4px;pointer-events:none}
+#hud{position:absolute;top:80px;left:20px;color:#06f9f9;pointer-events:none;text-shadow:0 0 8px rgba(6,249,249,0.8);width:320px;font-family:'Space Grotesk',monospace;z-index:50}
+.weapon-row{margin-bottom:8px;display:flex;align-items:center;background:rgba(15,35,35,0.8);padding:6px 10px;border:1px solid rgba(6,249,249,0.3);border-radius:4px}
+.w-label{width:70px;font-size:12px;font-weight:bold;color:#06f9f9;text-transform:uppercase;letter-spacing:0.05em}
+.bar-bg{flex-grow:1;height:8px;background-color:rgba(6,249,249,0.1);border:1px solid rgba(6,249,249,0.3);margin-right:10px;border-radius:2px}
+.bar-fill{height:100%;background:linear-gradient(90deg,rgba(6,249,249,0.5),#06f9f9);box-shadow:0 0 8px rgba(6,249,249,0.5);width:100%;transition:width 0.1s linear;border-radius:1px}
+.w-val{width:40px;text-align:right;color:#06f9f9;font-family:'Space Grotesk',monospace;font-weight:bold}
+#top-right-ui{position:absolute;top:80px;right:20px;text-align:right;pointer-events:auto;display:flex;flex-direction:column;align-items:flex-end;z-index:50;gap:8px}
+.ui-btn{background-color:rgba(15,35,35,0.9);border:1px solid rgba(6,249,249,0.4);color:#06f9f9;padding:10px 20px;font-family:'Space Grotesk',sans-serif;font-weight:bold;cursor:pointer;transition:all 0.2s;text-transform:uppercase;font-size:12px;letter-spacing:0.1em;border-radius:4px;backdrop-filter:blur(4px)}
+.ui-btn:hover{background-color:rgba(6,249,249,0.2);border-color:#06f9f9;box-shadow:0 0 15px rgba(6,249,249,0.4)}
+#level-display{color:#06f9f9;font-size:18px;font-weight:bold;text-shadow:0 0 8px rgba(6,249,249,0.8);pointer-events:none;font-family:'Space Grotesk',monospace;background:rgba(15,35,35,0.8);padding:8px 16px;border:1px solid rgba(6,249,249,0.3);border-radius:4px}
+#center-hud{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:50}
+.locked{border:2px solid #ef4444;width:60px;height:60px;position:absolute;transform:translate(-50%,-50%);display:none;box-shadow:0 0 15px rgba(239,68,68,0.6);border-radius:4px}
+.controls-hint{color:rgba(6,249,249,0.5);font-size:11px;font-family:'Space Grotesk',sans-serif;letter-spacing:0.1em}
+#message-overlay{position:absolute;top:40%;width:100%;text-align:center;font-size:36px;font-weight:bold;display:none;text-shadow:0 0 20px rgba(6,249,249,0.8);font-family:'Space Grotesk',sans-serif;letter-spacing:0.2em;z-index:100}
+#radar-container{position:absolute;bottom:60px;right:20px;width:200px;height:200px;background-color:rgba(15,35,35,0.9);border:1px solid rgba(6,249,249,0.4);border-radius:50%;overflow:hidden;box-shadow:0 0 20px rgba(6,249,249,0.2);z-index:50;backdrop-filter:blur(4px)}
+#radar-canvas{width:100%;height:100%}
+.game-header{position:absolute;top:0;left:0;right:0;z-index:60;background:linear-gradient(180deg,rgba(0,0,0,0.9) 0%,transparent 100%);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(6,249,249,0.2)}
+.game-footer{position:absolute;bottom:0;left:0;right:0;z-index:60;background:linear-gradient(0deg,rgba(0,0,0,0.8) 0%,transparent 100%);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(6,249,249,0.2)}

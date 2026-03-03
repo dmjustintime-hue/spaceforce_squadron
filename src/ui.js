@@ -211,12 +211,23 @@ export class UIManager {
         
         // Show active loadout in HUD during gameplay
         const loadoutEl = document.getElementById('active-loadout');
-        if (loadoutEl && state.status === 'playing' && state.inventory.length > 0) {
+        if (loadoutEl && state.status === 'playing') {
             loadoutEl.style.display = 'block';
-            const activeItems = state.inventory.slice(0, 3).map(item => 
-                `• ${item.item_data?.name || 'System'}`
-            ).join('<br>');
-            loadoutEl.innerHTML = `<div style="margin-bottom:4px; font-weight:bold;">ACTIVE SYSTEMS</div>${activeItems}`;
+
+            const equipped = state.equipped || {};
+            const lines = [];
+            const order = ['hull', 'core', 'engine', 'shields', 'tactical', 'cockpit', 'ammo', 'sub1', 'sub2'];
+            for (const slotId of order) {
+                const entry = equipped[slotId];
+                if (!entry || !entry.item_data) continue;
+                lines.push(`• ${entry.item_data?.name || 'System'}`);
+            }
+
+            if (lines.length === 0) {
+                loadoutEl.innerHTML = `<div style="margin-bottom:4px; font-weight:bold;">ACTIVE SYSTEMS</div><div style="opacity:0.6;">• None equipped</div>`;
+            } else {
+                loadoutEl.innerHTML = `<div style="margin-bottom:4px; font-weight:bold;">ACTIVE SYSTEMS</div>${lines.join('<br>')}`;
+            }
         } else if (loadoutEl) {
             loadoutEl.style.display = 'none';
         }

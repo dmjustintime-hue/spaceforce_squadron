@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* Reset & Base */
 * { box-sizing: border-box; touch-action: none; -webkit-tap-highlight-color: transparent; }
 :root {
