@@ -8,7 +8,7 @@ import { createOptimizedImage } from '../../image-utils.js';
 import { TECH_CATEGORIES } from '../../data/items.js';
 import { matchesMarketFilter } from '../../data/market-filters.js';
 import { toastSafe } from '../../helpers/quick-wins.js';
-import { loadAndPrepare } from '../../utils/ship-model-loader.js';
+import { loadShipModel } from '../../utils/ship-model-loader.js';
 import { parseEffectPercent } from '../../utils/effect-utils.js';
 
 /**
@@ -538,34 +538,28 @@ export class DesignerController extends BaseModalController {
         const hullType = hullCfg?.type || 'interceptor';
         
         try {
-            // Use shared loader to normalize, tint and scale the model consistently
+            // Use intelligent model loading system
             const tintMap = { bomber: 0xff5533, scout: 0x33ddff, interceptor: 0x00ffff };
             const tint = tintMap[hullType] || tintMap.interceptor;
 
-            // prefer an explicit interceptor model if present, otherwise fallback to shared s.gltf
-            const model = await loadAndPrepare('/models/interceptor.glb', { tint, scaleTarget: 6.0 })
-                .catch(() => loadAndPrepare('/s.gltf', { tint, scaleTarget: 6.0 }));
-
-            if (!model) throw new Error('No model returned from loadAndPrepare');
-
-            // Ensure orientation
-            model.rotation.y = Math.PI;
-
-            // Defensive traverse to ensure materials are cloned and emissive set (loadAndPrepare already does this,
-            // but keep a safe pass here to guarantee designer visuals are consistent)
-            model.traverse(c => {
-                if (c.isMesh && c.material) {
-                    c.material = c.material.clone ? c.material.clone() : c.material;
-                    c.material.emissive = c.material.emissive || new THREE.Color(tint);
-                    c.material.emissiveIntensity = c.material.emissiveIntensity || 0.5;
-                }
-            });
-
+            const { model, modelName } = await loadShipModel(hullType, 'designer', { tint });
+            
+            console.log(`Designer loaded model: ${modelName} for hull: ${hullType}`);
+            
             this.shipMesh.add(model);
             this.addModuleVisuals(tint, hullCfg);
-            document.getElementById('preview-ship-name').innerText = `${hullType.toUpperCase()} CLASS`;
+            document.getElementById('preview-ship-name').innerText = `${hullType.toUpperCase()} CLASS (${modelName.toUpperCase()})`;
         } catch (e) {
-            console.error("Preview failed", e);
+            console.error("Designer preview failed", e);
+            
+            // Show fallback procedural ship on error
+            try {
+                this.createFallbackShip(tint, hullType);
+                document.getElementById('preview-ship-name').innerText = `${hullType.toUpperCase()} CLASS (FALLBACK)`;
+            } catch (fallbackErr) {
+                console.error("Even fallback ship failed:", fallbackErr);
+                document.getElementById('preview-ship-name').innerText = 'PREVIEW ERROR';
+            }
         }
     }
 
@@ -682,5 +676,36 @@ export class DesignerController extends BaseModalController {
                 });
             }
         };
+    }
+
+    createFallbackShip(tint = 0x00ffff, hullType = 'interceptor') {
+        // Clear existing ship mesh
+        if (this.shipMesh) {
+            while (this.shipMesh.children.length > 0) {
+                this.shipMesh.remove(this.shipMesh.children[0]);
+            }
+        }
+
+        // Create simple procedural ship based on type
+        const geometry = hullType === 'bomber' ? 
+            new THREE.BoxGeometry(3, 1, 4) :
+            hullType === 'scout' ? 
+            new THREE.ConeGeometry(1, 3, 8) :
+            new THREE.CylinderGeometry(0.5, 1.5, 3, 8);
+
+        const material = new THREE.MeshPhysicalMaterial({
+            color: 0x444466,
+            emissive: new THREE.Color(tint),
+            emissiveIntensity: 0.3,
+            metalness: 0.8,
+            roughness: 0.2
+        });
+
+        const ship = new THREE.Mesh(geometry, material);
+        ship.rotation.y = Math.PI;
+        this.shipMesh.add(ship);
+
+        // Add simple module visuals
+        this.addModuleVisuals(tint);
     }
 }

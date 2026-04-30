@@ -1,0 +1,17 @@
+# Stealth Cruiser MTL Material File
+
+newmtl hull
+Ka 0.2 0.2 0.3
+Kd 0.3 0.3 0.4
+Ks 0.8 0.8 0.9
+Ns 32
+d 1.0
+illum 2
+
+newmtl cockpit
+Ka 0.1 0.1 0.3
+Kd 0.2 0.2 0.6
+Ks 0.9 0.9 1.0
+Ns 64
+d 0.8
+illum 2

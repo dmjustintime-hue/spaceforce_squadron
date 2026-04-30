@@ -7,7 +7,7 @@ import { createOptimizedImage } from '../image-utils.js';
 import { TECH_CATEGORIES } from '../data/items.js';
 import { matchesMarketFilter } from '../data/market-filters.js';
 import { toastSafe } from '../helpers/quick-wins.js';
-import { loadAndPrepare } from '../utils/ship-model-loader.js';
+import { loadShipModel } from '../utils/ship-model-loader.js';
 import { parseEffectPercent } from '../utils/effect-utils.js';
 
 export class LoadoutController {
@@ -173,19 +173,18 @@ export class LoadoutController {
             const tintMap = { bomber: 0xff5533, scout: 0x33ddff, interceptor: 0x00ffff };
             const tint = tintMap[hullType] || tintMap.interceptor;
 
-            // Use shared loader to prepare the ship model and ensure consistent scaling/tinting
-            const model = await loadAndPrepare('/s.gltf', { tint, scaleTarget: 5.0 })
-                .catch(() => loadAndPrepare('/models/interceptor.glb', { tint, scaleTarget: 5.0 }));
-
-            if (!model) throw new Error('No model returned from loadAndPrepare');
-
+            // Use intelligent model loading system
+            const { model, modelName } = await loadShipModel(hullType, 'loadout', { tint });
+            
+            console.log(`Loadout loaded model: ${modelName} for hull: ${hullType}`);
+            
             model.rotation.y = Math.PI;
             this.shipMesh.add(model);
 
-            document.getElementById('preview-ship-name').innerText = `${hullType.toUpperCase()} CLASS`;
+            document.getElementById('preview-ship-name').innerText = `${hullType.toUpperCase()} CLASS (${modelName.toUpperCase()})`;
             this.updatePreviewStats();
         } catch (e) {
-            console.error("Preview failed", e);
+            console.error("Loadout preview failed", e);
         }
     }
 

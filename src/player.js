@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { createHDRWireframe } from './utils.js';
-import { loadAndPrepare } from './utils/ship-model-loader.js';
+import { loadShipModel } from './utils/ship-model-loader.js';
 import { parseEffectPercent } from './utils/effect-utils.js';
 
 export class Player {
@@ -248,13 +248,14 @@ export class Player {
         };
         const tint = tintMap[type] || tintMap.interceptor;
 
-        // Try shared model via loader utility (preferred)
+        // Use intelligent model loading system
         try {
-            const model = await loadAndPrepare('/s.gltf', { tint, scaleTarget: 4.0, flipY: true });
+            const { model, modelName } = await loadShipModel(type, 'player', { tint, flipY: true });
+            console.log(`Player loaded model: ${modelName} for hull: ${type}`);
             this.mesh.add(model);
             return;
         } catch (e) {
-            console.warn("ship-model-loader failed to load /s.gltf, falling back to procedural:", e);
+            console.warn('All model loading attempts failed for player ship, falling back to procedural:', e);
         }
 
         // Procedural Fallback based on type
