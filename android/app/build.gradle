@@ -20,6 +20,17 @@ android {
             abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
         }
     }
+    signingConfigs {
+        release {
+            if (project.hasProperty('releaseStoreFile')) {
+                storeFile file(releaseStoreFile)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+    
     buildTypes {
         release {
             minifyEnabled true
@@ -30,17 +41,6 @@ android {
         debug {
             minifyEnabled false
             debuggable true
-        }
-    }
-    
-    signingConfigs {
-        release {
-            if (project.hasProperty('releaseStoreFile')) {
-                storeFile file(releaseStoreFile)
-                storePassword releaseStorePassword
-                keyAlias releaseKeyAlias
-                keyPassword releaseKeyPassword
-            }
         }
     }
 }
