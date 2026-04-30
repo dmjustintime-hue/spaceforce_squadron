@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+*.log
+
+# Keystore files (CRITICAL: Never commit these!)
+*.keystore
+*.jks
+release.keystore
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Signing configuration with sensitive data
+android/gradle.properties.local

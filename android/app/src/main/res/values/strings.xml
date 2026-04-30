@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Spaceforce Squadron</string>
+    <string name="title_activity_main">Spaceforce Squadron</string>
+    <string name="package_name">com.spaceforce.squadron</string>
+    <string name="custom_url_scheme">com.spaceforce.squadron</string>
+</resources>
